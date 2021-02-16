@@ -19,8 +19,8 @@
 * /wc/gla/mc/settings
 * /wc/gla/mc/connect
 * /wc/gla/mc/accounts
+* /wc/gla/mc/accounts/claim-overwrite
 * /wc/gla/mc/connection
-* /wc/gla/mc/accounts/claimwebsite
 
 ---
 
