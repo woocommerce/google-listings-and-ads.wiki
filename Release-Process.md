@@ -34,6 +34,6 @@ Set report logger default to true in src/Logging/DebugLogger.php
 
 ### Build and release with the following steps:
 
-1. `wr build --folder=$FOLDER $BRANCH
+1. `wr build --folder=$FOLDER $BRANCH`
 2. Test the generated zip file on a new site
 3. `wr gh:release --product_version=$VERSION --folder=$FOLDER --zip_file=${FOLDER}/google-listings-and-ads.zip $BRANCH`
