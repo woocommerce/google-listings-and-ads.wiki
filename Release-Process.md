@@ -14,10 +14,9 @@ export FOLDER=/tmp/google-listings-and-ads
 1. `wr vb:change --product_version=$VERSION --wc_tested=$WC_VERSION --generate_changelog $BRANCH`
 2. `wr cl:generate --product_version=$VERSION --folder=$FOLDER $BRANCH`
 3. Manually patch version in package.json and lock file (until [#418](https://github.com/woocommerce/google-listings-and-ads/issues/418) is fixed)
-4. Fix `changelog.txt` header (WooRelease doesn't detect it as a WordPress.org extension yet)
-5. `cd $FOLDER`
-6. `git commit -am "Release version $VERSION"`
-7. `git push`
+4. `cd $FOLDER`
+5. `git commit -am "Release version $VERSION"`
+6. `git push`
 
 To patch test versions we will need to complete the following two manual steps:
 
