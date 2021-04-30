@@ -18,19 +18,6 @@ export FOLDER=/tmp/google-listings-and-ads
 5. `git commit -am "Release version $VERSION"`
 6. `git push`
 
-To patch test versions we will need to complete the following two manual steps:
-
-Hide the ConnectionTest page in the menu by changing it to a submenu with no parent, modify src/ConnectionTest.php
-
-```
-		add_submenu_page(
-			'',
-			'Connection Test',
-			...
-```
-
-Set report logger default to true in src/Logging/DebugLogger.php
-
 ### Build and release with the following steps:
 
 1. `wr build --folder=$FOLDER $BRANCH`
