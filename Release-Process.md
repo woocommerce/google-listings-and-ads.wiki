@@ -27,4 +27,4 @@ export FOLDER=/tmp/google-listings-and-ads
 1. `wr gh:release --product_version=$VERSION --folder=$FOLDER --zip_file=${FOLDER}/google-listings-and-ads.zip $BRANCH`
 
 ### Release to WordPress.org:
-1. `wr wporg:release --product_version=$VERSION --folder=$FOLDER --zip_file=$FOLDER/google-listings-and-ads.zip --release $BRANCH
+1. `wr wporg:release --product_version=$VERSION --folder=$FOLDER --zip_file=$FOLDER/google-listings-and-ads.zip --release $BRANCH`
