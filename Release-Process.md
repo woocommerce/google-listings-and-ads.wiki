@@ -23,5 +23,8 @@ export FOLDER=/tmp/google-listings-and-ads
 8. Test the generated zip file on a new site
 9. `git push`
 
-### Build and release with the following steps:
-10. `wr gh:release --product_version=$VERSION --folder=$FOLDER --zip_file=${FOLDER}/google-listings-and-ads.zip $BRANCH`
+### Release to GitHub:
+1. `wr gh:release --product_version=$VERSION --folder=$FOLDER --zip_file=${FOLDER}/google-listings-and-ads.zip $BRANCH`
+
+### Release to WordPress.org:
+1. `wr wporg:release --product_version=$VERSION --folder=$FOLDER --zip_file=$FOLDER/google-listings-and-ads.zip --release $BRANCH
