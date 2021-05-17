@@ -1,30 +1,34 @@
-Note: This is still a work in progress as the process will change once we have the plugin submitted to WordPress.org
+### Prepping for release
+Use WooRelease 2.0.4 or higher
 
-### Set temporary environment variables (change as needed):
+1. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during release)
+2. Commit changes to trunk/release branch
 
+Temporary step until WR 2.0.4 is available:
+1. Manually bump version in `package.json` and `package-lock.json`
+2. Commit changes to trunk/release branch
+
+### Simulated release
 ```
-export VERSION=0.5.4
-export WC_VERSION=5.2
-export BRANCH=https://github.com/woocommerce/google-listings-and-ads/tree/trunk
-export FOLDER=/tmp/google-listings-and-ads
+product_version=<new version to be released>
+
+# The following two are optional for when a newer version of WC or WP has been released
+wc_tested=<latest compatible WC version>
+wp_tested=<latest compatible WP version>
+
+# Branch can be either directly from trunk or a release branch
+wr simulate --product_version=x.x.x --wc_tested=y.y --wp_tested=z.z --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
 ```
+_Note: Select N when committing changes to SVN._
 
-**Note**: `FOLDER` is the temporary folder that gets created when you run the `wr vb:change` command (it will output the location after a successful run). On Mac OS systems this folder might be located under `/private/var/folders` so make sure to update that variable accordingly.
+#### Check build
+1. Check temporary folder for `google-listings-and-ads.zip`
+2. Install zip file on a test site
+3. Confirm it activates without warnings/errors and is showing the right versions
+4. Run a few basic smoke tests
 
-### Prep the release with the following steps:
-
-1. `wr vb:change --product_version=$VERSION --wc_tested=$WC_VERSION --generate_changelog $BRANCH`
-2. `wr cl:generate --product_version=$VERSION --folder=$FOLDER $BRANCH`
-3. Manually patch version in package.json and lock file (until [#418](https://github.com/woocommerce/google-listings-and-ads/issues/418) is fixed)
-4. `cd $FOLDER`
-5. Verify the codebase generated in $FOLDER (make sure the version constants are set correctly, the changelog is generated in both `readme.txt` and `changelog.txt` files, etc.)
-6. `git commit -am "Release version $VERSION"`
-7. `wr build --folder=$FOLDER $BRANCH` to create a build from the local code
-8. Test the generated zip file on a new site
-9. `git push`
-
-### Release to GitHub:
-1. `wr gh:release --product_version=$VERSION --folder=$FOLDER --zip_file=${FOLDER}/google-listings-and-ads.zip $BRANCH`
-
-### Release to WordPress.org:
-1. `wr wporg:release --product_version=$VERSION --folder=$FOLDER --zip_file=$FOLDER/google-listings-and-ads.zip --release $BRANCH`
+### Final release
+```
+# Use same parameters as simulate command
+wr release --product_version=x.x.x --wc_tested=y.y --wp_tested=z.z --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
+```
