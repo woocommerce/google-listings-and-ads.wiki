@@ -4,10 +4,6 @@ Use WooRelease 2.0.4 or higher
 1. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during release)
 2. Commit changes to trunk/release branch
 
-Temporary step until WR 2.0.4 is available:
-1. Manually bump version in `package.json` and `package-lock.json`
-2. Commit changes to trunk/release branch
-
 ### Simulated release
 ```
 product_version=<new version to be released>
