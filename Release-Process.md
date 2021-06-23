@@ -26,5 +26,5 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
 ### Final release
 ```
 # Use same parameters as simulate command
-wr release --product_version=x.x.x --wc_tested=y.y --wp_tested=z.z --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
+wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
 ```
