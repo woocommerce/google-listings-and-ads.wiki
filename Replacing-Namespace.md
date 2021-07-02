@@ -27,7 +27,7 @@ For guzzle this would be:
 ]
 ```
 
-Each of those three packages makes use of the guzzle packackage, so we need to ensure they use the new replaced namespace.
+Each of those three packages makes use of the guzzle package, so we need to ensure they use the new replaced namespace.
 
 ### 3\. Add namespaces which are used directly within the code
 
