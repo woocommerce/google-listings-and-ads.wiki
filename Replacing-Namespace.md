@@ -49,7 +49,7 @@ For that line we add the following entry to the $direct_replacements array:
 ### 4\. Add namespaces to composer.json
 The script replaces entries in `vendor/composer/installed.json` and then reruns `composer dump-autoload` to generate the classmap again. This means we don't have to manually add the replaced namespaces in `autoload > psr-4`. We do, however, need to check if there are any static files which are loaded in `autoload > files` – the file `vendor/composer/autoload_static.php` can be checked for a list of files which are loaded statically.
 
-In the case of GuzzleHttp there are three files which are loaded statically. If we want to load these with our changed namespace then we would need to include them again in our `composer.json` file, for example:
+In the case of `GuzzleHttp` there are three files which are loaded statically. If we want to load these with our changed namespace then we would need to include them again in our `composer.json` file, for example:
 
 ```
 "autoload": {
