@@ -28,3 +28,33 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
 # Use same parameters as simulate command
 wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
 ```
+
+### Troubleshooting
+
+- How to examine whether my WPORG account has write access to this repo?
+    - Log in your account and go to https://wordpress.org/plugins/google-listings-and-ads/advanced/
+    - Check if your account is listed on the **Committers** at the right sidebar
+- Where is the temporary working folder for release processes? (`git`/`svn`/`npm build` operations and `google-listings-and-ads.zip` file)
+    - Get the folder path used for temporary files by `php -r 'echo sys_get_temp_dir()."/google-listings-and-ads\n";'`
+- What if the WPORG release process fails after `wr release`?
+    - Retry by with the `wporg:release` command of WooRelease tool
+        ```
+        # Both --folder and --zip_file should point to the temporary folder just used for `wr release` in your system
+        # --folder=/<temporary folder in your system>/google-listings-and-ads
+        # --zip_file=/<temporary folder in your system>/google-listings-and-ads/google-listings-and-ads.zip
+
+        wr wporg:release --product_version=x.x.x --folder=/<tmp_folder>/google-listings-and-ads --zip_file=/<tmp_folder>/google-listings-and-ads/google-listings-and-ads.zip --release https://github.com/woocommerce/google-listings-and-ads/tree/trunk
+        ```
+- What if keep getting svn timeout errors?
+    - Set svn config `http-timeout` to a longer timeout
+    - Manually commit smaller chunks first, especially the changes in the `vendor` folder
+        - Find a proper folder to checkout svn repo
+            - `svn checkout https://plugins.svn.wordpress.org/google-listings-and-ads --depth immediates`
+            - `svn update --set-depth infinity google-listings-and-ads/trunk`
+        - Unzip the built `google-listings-and-ads.zip` file. And according to the commit chunks, move unzipped files to `trunk` folder partially
+        - Commit file creations/updates via `svn`. Some useful commands:
+            - `svn status | grep '^!' | awk '{print $2}' | xargs svn delete`
+            - `svn status | grep '^?' | awk '{print $2}' | xargs svn add`
+            - `svn ci -m '<the commit message>'`
+        - If a whole folder is going to delete, it could be done quickly by `svn delete https://plugins.svn.wordpress.org/google-listings-and-ads/trunk/vendor/the/folder/path/to/be/delete --message "Delete <the commit message>"`
+        - After committing these large amounts of file changes, use the above method to retry release
