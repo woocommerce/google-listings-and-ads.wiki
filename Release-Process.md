@@ -31,9 +31,9 @@ wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://
 
 ### Troubleshooting
 
-- How to examine whether my WPORG account has write access to this repo?
+- How to examine whether your WPORG account has write access to this repo?
     - Log in your account and go to https://wordpress.org/plugins/google-listings-and-ads/advanced/
-    - Check if your account is listed on the **Committers** at the right sidebar
+    - Check if the **Committers** list is displayed at the right sidebar and your account is listed on it
 - Where is the temporary working folder for release processes? (`git`/`svn`/`npm build` operations and `google-listings-and-ads.zip` file)
     - Get the folder path used for temporary files by `php -r 'echo sys_get_temp_dir()."/google-listings-and-ads\n";'`
 - What if the WPORG release process fails after `wr release`?
