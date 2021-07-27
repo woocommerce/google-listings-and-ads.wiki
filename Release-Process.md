@@ -9,7 +9,7 @@ Use WooRelease 2.0.4 or higher
 ```
 product_version=<new version to be released>
 
-# The following is optional for when a newer version of WC has been released.
+# The following is optional for when a newer version of WC or WP has been released.
 # More info: https://github.com/woocommerce/woorelease/wiki/Usage
 wc_tested=<latest compatible WC version>
 wp_tested=<latest compatible WP version>
