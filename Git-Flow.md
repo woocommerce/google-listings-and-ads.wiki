@@ -14,17 +14,17 @@ Release branches should be created with `develop` as the base branch.
 
 Release branches should be created with the prefix `release/` e.g. `release/4.9.0`.
 
-Release branches should be merged into both `master` and `develop`.
+Release branches should be merged into both `trunk` and `develop`.
 
 ### Hotfix Branches
 
 We use Hotfix branches for preparing Patch releases.
 
-Hotfix branches should be created with `master` as the base branch.
+Hotfix branches should be created with `trunk` as the base branch.
 
 Hotfix branches should be created with the prefix `hotfix/` e.g. `hotfix/4.9.4`.
 
-Hotfix branches should be merged into both `master` and `develop`.
+Hotfix branches should be merged into both `trunk` and `develop`.
 
 ### Feature Branches
 
