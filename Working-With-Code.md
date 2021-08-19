@@ -18,7 +18,7 @@ At a high level, the workflow goes something like this (assuming a general under
   * Please use the template as a guide to help describe the PR, the changes, and the steps to test it.
   * Assign any appropriate labels.
   * Assign the pull request to yourself
-  * Request a review from the `woocommerce/ventures` team
+  * Request a review from the `woocommerce/woogle`
 * A team member (or a few) will leave a review – providing feedback, questions and concerns to be addressed in comments on the pull request.
 * You should then make any fixes and address any comments prior to the reviewer reviewing once again.
 * Once you made the changes, leave a comment mentioning the reviewer to let them know about your changes, and re-request a review from them.
