@@ -34,7 +34,7 @@ Feature branches should be created with `develop` as the base branch.
 
 Feature branches should be merged back into `develop`.
 
-### Fixes
+### Fixes and Naming Branches
 
 When naming other branches for specific fixes, it’s important to ensure the branch is clearly understandable by everyone on the team, as well as others outside of the team who may need to scan the branch list to quickly find the one branch they’re looking for.
 
