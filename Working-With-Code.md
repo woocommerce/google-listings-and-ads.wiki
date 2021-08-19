@@ -54,11 +54,11 @@ When naming a branch, it’s important to ensure the branch is clearly understan
 
 Where possible we use the following structure :
 
-(add/fix/update/remove)/(issue-number)-short-slug
+`(add/fix/update/remove)/(issue-number)-short-slug`
 
 For example
 
-fix/1122-incorrect-order-status
+`fix/1122-incorrect-order-status`
 
 The beginning/prefix identifies what is being done (e.g. adding, fixing, updating, or removing something) or identifies the type of thing being worked on (e.g. feature, release, hotfix, etc.) in cases where git-flow is being followed.
 
