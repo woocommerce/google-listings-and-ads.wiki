@@ -152,7 +152,7 @@ Similar to when authoring pull requests – it is important to provide as much c
 
 Most important of all – be positive, polite and constructive. Focus feedback also on the work or issue.
 
-    **It’s good to critique work, it’s never OK to critique a person.**
+**It’s good to critique work, it’s never OK to critique a person.**
 
 An example of good feedback: “The logic here is backwards, it should be reversed because we want X not Y, otherwise N will happen“. This comment is focused on the work, suggests an alternative and explains why to help the author understand the problem.
 
