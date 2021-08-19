@@ -42,7 +42,9 @@ Where possible we use the following structure:
 
 `(add/fix/update/remove)/(issue-number)-short-slug`
 
-e.g. `fix/1122-incorrect-order-status`
+for example
+
+`fix/1122-incorrect-order-status`
 
 Fix branches should be merged into the agreed Release or Hotfix branch.
 
