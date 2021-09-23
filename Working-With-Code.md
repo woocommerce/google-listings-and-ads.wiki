@@ -35,7 +35,7 @@ Work on every new feature or bug fix always starts with the creation of a new br
 Why use branches?
 * it separates work in progress from your stable/released code
 * it keeps unfinished and/or experimental changes away from your stable/released code
-* it keeps team members from stepping on each others toes as multiple features/bugs can be worked in parallel without conflicting (too much) with others
+* it keeps team members from stepping on each other's toes as multiple features/bugs can be worked in parallel without conflicting (too much) with others
 * it provides a specific something to review and works well with the pull request process
 
 If working on a specific issue the first thing to do is assign the issue to yourself so that other team members don’t double up on effort (unless someone has assigned you already).
