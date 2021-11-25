@@ -40,7 +40,8 @@ wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://
 
 You can do it locally and then push to remote by:
 - `git flow release finish -n x.x.x` if you're using [Git Flow command][git-flow-cheatsheet], then push to remote by `git push origin --tags`
-- Or, create the PRs to merge the release branch into `trunk` and `develop`.
+
+Or, create the PRs to merge the release branch into `trunk` and `develop`.
 
 ### Troubleshooting
 
