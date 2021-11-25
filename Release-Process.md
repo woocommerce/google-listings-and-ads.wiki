@@ -1,9 +1,14 @@
 ### Prepping for release
 Use WooRelease 2.0.4 or higher
 
-1. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
-2. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
-3. Commit changes to trunk/release branch and push to GitHub.
+1. Create a release branch off of develop branch
+```bash
+git checkout develop
+git checkout -b release/x.x.x
+```
+2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
+3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
+4. Commit changes to release branch and push to GitHub.
 
 ### Simulated release
 ```
@@ -14,8 +19,8 @@ product_version=<new version to be released>
 wc_tested=<latest compatible WC version>
 wp_tested=<latest compatible WP version>
 
-# Branch can be either directly from trunk or a release branch
-wr simulate --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
+# Branch should be a release branch as we are using git flow
+wr simulate --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
 ```
 _Note: Select y when prompted "Would you like to add/delete them in the svn working copy?"_
 
@@ -28,8 +33,14 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
 ### Final release
 ```
 # Use same parameters as simulate command
-wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/trunk
+wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
 ```
+
+### Merge release branch back to `trunk` and `develop`
+
+You can do it locally and then push to remote by:
+- `git flow release finish -n x.x.x` if you're using [Git Flow command][git-flow-cheatsheet], then push to remote by `git push origin --tags`
+- Or, create the PRs to merge the release branch into `trunk` and `develop`.
 
 ### Troubleshooting
 
@@ -45,7 +56,7 @@ wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://
         # --folder=/<temporary folder in your system>/google-listings-and-ads
         # --zip_file=/<temporary folder in your system>/google-listings-and-ads/google-listings-and-ads.zip
 
-        wr wporg:release --product_version=x.x.x --folder=/<tmp_folder>/google-listings-and-ads --zip_file=/<tmp_folder>/google-listings-and-ads/google-listings-and-ads.zip --release https://github.com/woocommerce/google-listings-and-ads/tree/trunk
+        wr wporg:release --product_version=x.x.x --folder=/<tmp_folder>/google-listings-and-ads --zip_file=/<tmp_folder>/google-listings-and-ads/google-listings-and-ads.zip --release https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
         ```
 - What if keep getting svn timeout errors?
     - Set svn config `http-timeout` to a longer timeout
@@ -60,3 +71,5 @@ wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://
             - `svn ci -m '<the commit message>'`
         - If a whole folder is going to delete, it could be done quickly by `svn delete https://plugins.svn.wordpress.org/google-listings-and-ads/trunk/vendor/the/folder/path/to/be/delete --message "Delete <the commit message>"`
         - After committing these large amounts of file changes, use the above method to retry release
+
+[git-flow-cheatsheet]: https://danielkummer.github.io/git-flow-cheatsheet/
