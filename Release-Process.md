@@ -1,6 +1,15 @@
 ### Prepping for release
-Use WooRelease 2.0.4 or higher
 
+
+0. Use [WooRelease](https://github.com/woocommerce/woorelease) higher than `2.0.4`
+   ```sh
+   git clone https://github.com/woocommerce/woorelease.git
+   cd woorelease
+   npm install && npm run build
+   ```
+   Then unzip `woorelease.zip` and install the `woorelease.phar` somewhere to use locally.
+
+   :information_source: Probably in the future, we will experiment with the adoption of [Jetpack Changelogger](https://github.com/Automattic/jetpack/tree/master/projects/packages/changelogger), to follow the [WooCommerce approach](https://github.com/woocommerce/woocommerce/issues/31135).
 1. Create a release branch off of develop branch
 ```bash
 git checkout develop
