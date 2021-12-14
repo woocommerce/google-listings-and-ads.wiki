@@ -16,7 +16,7 @@ git checkout develop
 git checkout -b release/x.x.x
 ```
 2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
-3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
+3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files, and add the new version to the `jobs.UnitTests.strategy.matrix.wp-version` in strategy matrix in https://github.com/woocommerce/google-listings-and-ads/blob/trunk/.github/workflows/php-unit-tests.yml.
 4. Commit changes to release branch and push to GitHub.
 
 ### Simulated release
