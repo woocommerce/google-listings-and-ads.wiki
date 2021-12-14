@@ -5,6 +5,7 @@
    ```sh
    git clone https://github.com/woocommerce/woorelease.git
    cd woorelease
+   git checkout develop
    npm install && npm run build
    ```
    Then unzip `woorelease.zip` and install the `woorelease.phar` somewhere to use locally.
