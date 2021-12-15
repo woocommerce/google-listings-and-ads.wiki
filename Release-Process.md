@@ -29,6 +29,8 @@ So we need to trick it a little to gather at least entries from `develop` branch
    ```
 2. Copy the entries and store them somewhere to be used in the final release.
 
+:warning: That still misses the entries from other branches, forks, and PR-to-PRs. You may redo this step for other branches, or inspect the list of all commits for _"Merge pull request …"_, and check manually.
+
 ### Simulated release
 ```
 product_version=<new version to be released>
