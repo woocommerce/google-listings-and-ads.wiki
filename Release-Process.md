@@ -56,9 +56,8 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
    # Use same parameters as simulate command
    wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
    ```
-2. When prompted for changelog entries add the ones copied from the develop branch.
+2. When prompted for changelog entries add [the ones copied from the `develop` branch](https://github.com/woocommerce/woorelease/issues/325).
 
-When promped
 
 ### Merge release branch back to `trunk` and `develop`
 
