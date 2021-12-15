@@ -19,6 +19,16 @@ git checkout -b release/x.x.x
 2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
 3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
 
+### Gather changelog from `develop`
+Unfortunately, woorelease does not support git-flow, and gathering changelog from PRs targeting other branches you release from.
+So we need to trick it a little to gather at least entries from `develop` branch:
+
+1. Run
+   ```
+   woorelease cl:generate --product_version=x.x.x https://github.com/woocommerce/google-listings-and-ads/tree/develop
+   ```
+2. Copy the entries and store them somewhere to be used in the final release.
+
 ### Simulated release
 ```
 product_version=<new version to be released>
@@ -40,10 +50,15 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
 4. Run a few basic smoke tests
 
 ### Final release
-```
-# Use same parameters as simulate command
-wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
-```
+
+1. Run:
+   ```
+   # Use same parameters as simulate command
+   wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
+   ```
+2. When prompted for changelog entries add the ones copied from the develop branch.
+
+When promped
 
 ### Merge release branch back to `trunk` and `develop`
 
