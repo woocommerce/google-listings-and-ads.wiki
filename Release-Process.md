@@ -18,6 +18,7 @@ git checkout -b release/x.x.x
 ```
 2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
 3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
+4. If there are new database migration classes (under `src/DB/Migration/`) modify their applicable version set in the `get_applicable_version` class of each migration class to be the same value as the version that is to be released.
 
 ### Gather changelog from `develop`
 Unfortunately, woorelease does not support git-flow, and gathering changelog from PRs targeting other branches you release from.
