@@ -14,4 +14,4 @@ add_filter( 'gla_enable_reports', '__return_true' );
 
 ## Testing a local WooCommerce Connect Server with Jetpack connect
 
-Follow this P2 pb0Spc-14i-p2
+Follow this P2 pb0Spc-14i-p2#comment-4991
