@@ -18,4 +18,4 @@ Follow this P2 pb0Spc-14i-p2#comment-4991
 
 ## Local setup of WP&WC environments
 
-pb0Spc-1MY-p2
+pb0Spc-14i-p2#comment-4991
