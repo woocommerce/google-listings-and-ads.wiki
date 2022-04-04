@@ -18,7 +18,8 @@ git checkout -b release/x.x.x
 ```
 2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
 3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
-4. If there are new database migration classes (under `src/DB/Migration/`) modify their applicable version set in the `get_applicable_version` class of each migration class to be the same value as the version that is to be released. ⚠️  Notice that `x.x.x` is not a valid version and should be set manually with the new version. So for example, if we are releasing version 1.12.0 and there is a file `Migration20211228T1640692399.php` inside `src/DB/Migration/` you should enter to that file and in the method `get_applicable_version` return `1.12.0`.
+4. If there are new database migration classes (under `src/DB/Migration/`) modify their applicable version set in the `get_applicable_version` class of each migration class to be the same value as the version that is to be released. 
+:warning: Notice that `x.x.x` is not a valid version and should be set manually with the new version. So for example, if we are releasing version 1.12.0 and there is a file `Migration20211228T1640692399.php` inside `src/DB/Migration/` you should enter to that file and in the method `get_applicable_version` return `1.12.0`.
 
 
 
