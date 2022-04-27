@@ -71,3 +71,11 @@ Prerequisites: Wordpress.com and Google account, WooCommerce store with existing
 - [ ] Disconnect Google Ads only
 - [ ] Disconnect all google accounts.
 - [ ] Reconnect by going through the onboarding steps
+
+### Sync Products
+- [ ] Visit wp-admin/admin.php?page=connection-test-admin-page.
+- [ ] Go to the "Product Sync" section (at bottom of the page) and tick the option async for `Sync All Products` and `Delete All Synced Products`.
+- [ ] If you have products in Google MC try to delete them using `Delete All Synced Products`.
+- [ ] Check that they are deleted in the Google MC (it can take some minutes).
+- [ ] Sync the products again using `Sync All Products`.
+- [ ] Check that the products have been synced again.
