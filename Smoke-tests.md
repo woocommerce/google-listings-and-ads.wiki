@@ -40,9 +40,9 @@ After each step during testing, be sure to check the debug logs and the browser 
 ### Confirm store requirements
 
 - [ ] Verify phone number
-- [ ] Confirm pre-store checklist
-- [ ] Complete on-boarding
+- [ ] Confirm Pre-Launch Checklist
 - [ ] The "Complete setup" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
+- [ ] Complete onboarding
 
 ### Dashboards
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards
