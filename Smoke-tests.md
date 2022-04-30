@@ -5,35 +5,37 @@ Use this guide to smoke-test the plugin (for compatibility or other reasons). If
 
 After each step during testing, be sure to check the debug logs and the browser console for errors, warnings, or notices.
 
-Prerequisites: Wordpress.com and Google account, WooCommerce store with existing products and categories. (For example, see [Importing WooCommerce Sample Data](https://woocommerce.com/document/importing-woocommerce-sample-data/) ).
+- Prerequisites: Wordpress.com and Google accounts, WooCommerce store with existing products and categories. (For example, see [Importing WooCommerce Sample Data](https://woocommerce.com/document/importing-woocommerce-sample-data/) ).
 
-
-## Onboarding
-
-### Setup and configuration
 
 - [ ] Install extension / Uninstall extension
+
+## Onboarding Wizard
+
+### Set up your accounts
+
 - [ ] Connect wordpress.com
 - [ ] Connect Google account
 - [ ] Connect Google Account. Then change the URL and connect that account. You should be able to claim the website.
 - [ ] Set up Google Merchant Center (Connect existing account).
 - [ ] Set up Google Merchant Center (Create a new account).
-- [ ] Choose your audience
-	- [ ] The default language is preselected
-	- [ ] Select countries.
-	- [ ] Checking the "All countries" option hides the country select textbook.
-- [ ] Configure your product listings
-	- [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
-	- [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
-		- [ ] The "Estimated shipping rates" field is displayed 
-		- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
-		- [ ] If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
-		- [ ] If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
-	- [ ] If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
 - [ ] The "next" button should not be enabled until all accounts are connected.
 - [ ] Verify the UI: FAQ can expand; check that doc links and tooltips are working.
 - [ ] Onboarding: Verify that you can navigate back using the menu at the top.
 
+### Choose your audience
+- [ ] The default language is preselected
+- [ ] Select countries.
+- [ ] Checking the "All countries" option hides the country select textbook.
+
+### Configure your product listings
+- [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
+- [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
+	- [ ] The "Estimated shipping rates" field is displayed 
+	- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
+	- [ ] If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
+	- [ ] If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
+- [ ] If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
 
 ### Confirm store requirements
 
