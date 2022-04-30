@@ -26,6 +26,9 @@ Prerequisites: Wordpress.com and Google account, WooCommerce store with existing
 	- [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 	- [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
 		- [ ] The "Estimated shipping rates" field is displayed 
+		- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
+		- [ ] If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
+		- [ ] If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
 	- [ ] If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
 - [ ] The "next" button should not be enabled until all accounts are connected.
 - [ ] Verify the UI: FAQ can expand; check that doc links and tooltips are working.
