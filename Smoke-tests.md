@@ -45,8 +45,8 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Complete onboarding
 
 ## Dashboards
-- [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards
-- [ ] Edit free listings and make sure it can save successfully.
+- [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards 
+- [ ] Edit free listings and make sure it can save successfully. 
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
 	- [ ] The "country select" field works; you can search and select countries.
 	- [ ] The "Launch paid campaign" button is disabled until the "Daily average cost" field has been filled.
@@ -55,7 +55,7 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Edit an Ads campaign and confirm that the data is in Google Ads
 - [ ] Disable a campaign from the "Program" table and ensure the campaign has been paused in Google ads.
 - [ ] Navigate all tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
-	- Report:
+	- [ ] Report:
 		- [ ] Show:
 			- [ ] Single program
 			- [ ] Comparison view between 2 or more programs
@@ -63,7 +63,7 @@ After each step during testing, be sure to check the debug logs and the browser 
 			- [ ] Show:
 				- [ ] Single product
 				- [ ] Comparison view between 2 or more products
-	- Product Feed
+	- [ ] Product Feed
 		- [ ] Select a product and update the channel visibility
 		- [ ] Click on the pagination link on the Product table to ensure this works.
 		- [ ] Click on the pagination link on the "Issues to resolve" table to ensure this works.
