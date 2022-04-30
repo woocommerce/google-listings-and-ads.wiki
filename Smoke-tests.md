@@ -48,9 +48,9 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards 
 - [ ] Edit free listings and make sure it can save successfully. 
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
-	- [ ] The "country select" field works; you can search and select countries.
+	- [ ] The "Country select" field works; you can search and select countries.
+	- [ ] The FAQ display and expand/collapse correctly.
 	- [ ] The "Launch paid campaign" button is disabled until the "Daily average cost" field has been filled.
-	- [ ] The FAQ Display correctly
 - [ ] Create an Ads campaign and confirm that the data is in Google Ads
 - [ ] Edit an Ads campaign and confirm that the data is in Google Ads
 - [ ] Disable a campaign from the "Program" table and ensure the campaign has been paused in Google ads.
