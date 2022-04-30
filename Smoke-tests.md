@@ -44,7 +44,9 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] The "Complete setup" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
 - [ ] Complete onboarding
 
-## Dashboards
+- [ ] Navigate all Google Listings & Ads tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
+
+## Dashboard
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards 
 - [ ] Edit free listings and make sure it can save successfully. 
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
@@ -53,23 +55,27 @@ After each step during testing, be sure to check the debug logs and the browser 
 	- [ ] The "Launch paid campaign" button is disabled until the "Daily average cost" field has been filled.
 - [ ] Create an Ads campaign and confirm that the data is in Google Ads
 - [ ] Edit an Ads campaign and confirm that the data is in Google Ads
-- [ ] Disable a campaign from the "Program" table and ensure the campaign has been paused in Google ads.
-- [ ] Navigate all tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
-	- [ ] Report:
-		- [ ] Show:
-			- [ ] Single program
-			- [ ] Comparison view between 2 or more programs
-		- [ ] Click on "Products" Tab
-			- [ ] Show:
-				- [ ] Single product
-				- [ ] Comparison view between 2 or more products
-	- [ ] Product Feed
-		- [ ] Select a product and update the channel visibility
-		- [ ] Click on the pagination link on the Product table to ensure this works.
-		- [ ] Click on the pagination link on the "Issues to resolve" table to ensure this works.
-
+- [ ] Disable a campaign from the "Programs" table and ensure the campaign has been paused in Google ads.
+- [ ] Remove a campaign from the "Programs" table and ensure the campaign has been removed in Google ads.
 - [ ] Filter dashboard by date range.
-- [ ] Filter report by data range.
+
+## Reports
+- [ ] Filter reports by data range.
+### Programs tab
+- [ ] Try some values in the "Show" field:
+	- [ ] "Single program"
+	- [ ] "Comparison" between 2 or more programs
+### Products tab
+- [ ] Try some values in the "Show" field:
+	- [ ] Single product
+	- [ ] Comparison view between 2 or more products
+
+
+## Product Feed
+- [ ] Select a product in the "Product Feed" table and update the channel visibility
+- [ ] Click on the pagination link on the Product table to ensure this works
+- [ ] Click on the pagination link on the "Issues to resolve" table to ensure this works
+
 
 ## Settings
 - [ ] Perform Phone number update
