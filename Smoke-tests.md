@@ -63,13 +63,13 @@ After onboarding is complete:
 - [ ] Filter dashboard by date range
 
 
-## Reports
+## Google Listings & Ads > Reports
 - [ ] Filter reports by data range.
 ### Programs tab
 - [ ] Try some values in the "Show" field:
 	- [ ] "Single program"
 	- [ ] "Comparison" between 2 or more programs
-### Products tab
+#### Products tab
 - [ ] Try some values in the "Show" field:
 	- [ ] Single product
 	- [ ] Comparison view between 2 or more products
@@ -94,3 +94,4 @@ After onboarding is complete:
 - [ ] Check that they are deleted in the Google MC (it can take some minutes).
 - [ ] Sync the products again using `Sync All Products`.
 - [ ] Check that the products have been synced again.
+- [ ] Edit any synced product (change the title) and confirm that the changes are reflected in the Merchant Center.
