@@ -44,9 +44,12 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] The "Complete setup" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
 - [ ] Complete onboarding
 
+
+After onboarding is complete:
+
 - [ ] Navigate all Google Listings & Ads tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
 
-## Dashboard
+## Google Listings & Ads > Dashboard
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards 
 - [ ] Edit free listings and make sure it can save successfully. 
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
@@ -57,7 +60,8 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Edit an Ads campaign and confirm that the data is in Google Ads
 - [ ] Disable a campaign from the "Programs" table and ensure the campaign has been paused in Google ads.
 - [ ] Remove a campaign from the "Programs" table and ensure the campaign has been removed in Google ads.
-- [ ] Filter dashboard by date range.
+- [ ] Filter dashboard by date range
+
 
 ## Reports
 - [ ] Filter reports by data range.
@@ -71,13 +75,13 @@ After each step during testing, be sure to check the debug logs and the browser 
 	- [ ] Comparison view between 2 or more products
 
 
-## Product Feed
+## Google Listings & Ads > Product Feed
 - [ ] Select a product in the "Product Feed" table and update the channel visibility
 - [ ] Click on the pagination link on the Product table to ensure this works
 - [ ] Click on the pagination link on the "Issues to resolve" table to ensure this works
 
 
-## Settings
+## Google Listings & Ads > Settings
 - [ ] Perform Phone number update
 - [ ] Disconnect Google Ads only
 - [ ] Disconnect all google accounts.
