@@ -44,7 +44,7 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] The "Complete setup" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
 - [ ] Complete onboarding
 
-### Dashboards
+## Dashboards
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards
 - [ ] Edit free listings and make sure it can save successfully.
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
@@ -71,13 +71,13 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Filter dashboard by date range.
 - [ ] Filter report by data range.
 
-### Settings
+## Settings
 - [ ] Perform Phone number update
 - [ ] Disconnect Google Ads only
 - [ ] Disconnect all google accounts.
 - [ ] Reconnect by going through the onboarding steps
 
-### Sync Products
+## Sync Products
 - [ ] Visit wp-admin/admin.php?page=connection-test-admin-page.
 - [ ] Go to the "Product Sync" section (at bottom of the page) and tick the option async for `Sync All Products` and `Delete All Synced Products`.
 - [ ] If you have products in Google MC try to delete them using `Delete All Synced Products`.
