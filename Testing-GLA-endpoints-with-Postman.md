@@ -1,3 +1,5 @@
+Notice you can use [this guide](https://github.com/woocommerce/google-listings-and-ads/wiki/Hack-for-working-locally-with-APIs) (the 3 first filters) instead of steps 2and 4 
+
 ## 1. Create a free account and Install [Postman](https://www.postman.com/)
 
 ## 2. Getting the `cookie` as well as `x-wp-nonce`
