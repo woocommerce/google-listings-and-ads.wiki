@@ -16,7 +16,7 @@ Open Postman and create a new request. The url is like
 
 http://localdomain.test/wp-json/wc/gla/route-to-test
 
-For example if my domain is https://ab11-94-43-39-97.ngrok.io and the route is mc/review is should write
+For example if my domain is https://ab11-94-43-39-97.ngrok.io and the route is mc/review I should write
 
 https://ab11-94-43-39-97.ngrok.io/wp-json/wc/gla/mc/review
 
