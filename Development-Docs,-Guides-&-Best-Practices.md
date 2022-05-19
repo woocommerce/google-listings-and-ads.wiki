@@ -37,6 +37,8 @@
   * [WooCommerce Tracker](https://href.li/?https://github.com/woocommerce/woocommerce/blob/trunk/includes/class-wc-tracker.php)
   * [WooCommerce Tracks](https://href.li/?https://github.com/woocommerce/woocommerce/blob/trunk/includes/tracks/class-wc-tracks.php)
   * [woocommerce/tracks package](https://href.li/?https://www.npmjs.com/package/@woocommerce/tracks)
+* GMC Request Review Feature
+  * [Technical overview](https://googleforwooextension.wordpress.com/2022/05/18/gmc-request-review-technical-overview/)
 
 ## Use The Core APIs
 
