@@ -95,3 +95,23 @@ After onboarding is complete:
 - [ ] Sync the products again using `Sync All Products`.
 - [ ] Check that the products have been synced again.
 - [ ] Edit any synced product (change the title) and confirm that the changes are reflected in the Merchant Center.
+
+## Gtag events (covered by e2e tests but can be tested manually)
+- [ ] Complete the onboarding of a Merchant and an Ads account.
+- [ ] Check in the page source code to confirm that the events are being output on the page.
+  - [ ] Visit a frontend page and confirm the global Gtag snippet is present (with comment "Global site tag").
+  - [ ] Visit a frontend page and confirm the `page_view` event is present.
+  - [ ] Visit a single product page and confirm the `view_item` event is present.
+  - [ ] Visit the cart page (containing products) and confirm the `page_view` event is present with additional cart details.
+  - [ ] Visit the order completed page and confirm the `conversion` and `purchase` events are present.
+- [ ] Check if a request is sent to `https://www.google.com/pagead` with the `add_to_cart` event.
+  - [ ] Check the request when adding to cart from a single product page.
+  - [ ] Check the request when adding a related product to cart from a single product page.
+  - [ ] Check the request when adding to cart from a regular shop page.
+  - [ ] Check the request when adding to cart from a block shop page (All Products Block).
+- [ ] Confirm tracking parameters show up in Google Ads account (can be delayed up to 24 hours).
+  - [ ] Go to the [Ads dashboard](https://ads.google.com/).
+  - [ ] Go to Settings > Audience Manager
+  - [ ] In the left sidebar go to "Your data sources" and then click "Details" on the "Google Ads tag" card. 
+![image](https://user-images.githubusercontent.com/11388669/172356310-013d23ae-cf84-4412-9d81-3947d9b5623c.png)
+  - [ ] Confirm the parameters are included and there are no issues showing up.
