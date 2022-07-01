@@ -106,6 +106,8 @@ Note that the following operations with Google MC can take some minutes.
 
 ## Gtag events (covered by e2e tests but can be tested manually)
 
+Note: these are only applicable when PR [#1556](https://github.com/woocommerce/google-listings-and-ads/pull/1556) is done.
+
 - [ ] Complete the onboarding of a Merchant and an Ads account.
 - [ ] Check in the page source code to confirm that the events are being output on the page.
   - [ ] Visit a frontend page and confirm the global Gtag snippet is present (with comment "Global site tag").
