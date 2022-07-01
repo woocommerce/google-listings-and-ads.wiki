@@ -1,12 +1,10 @@
 # GLA Manual Smoke Tests
 
-
 Use this guide to smoke-test the plugin (for compatibility or other reasons). If there's a common use case or cause of errors not included, please add it!
 
 After each step during testing, be sure to check the debug logs and the browser console for errors, warnings, or notices.
 
 - Prerequisites: Wordpress.com and Google accounts, WooCommerce store with existing products and categories. (For example, see [Importing WooCommerce Sample Data](https://woocommerce.com/document/importing-woocommerce-sample-data/) ).
-
 
 - [ ] Install extension / Uninstall extension
 
@@ -24,11 +22,13 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Onboarding: Verify that you can navigate back using the menu at the top.
 
 ### Choose your audience
+
 - [ ] The default language is preselected
 - [ ] Select countries.
 - [ ] Checking the "All countries" option hides the country select textbook.
 
 ### Configure your product listings
+
 - [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 - [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
 	- [ ] The "Estimated shipping rates" field is displayed 
@@ -44,14 +44,15 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] The "Complete setup" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
 - [ ] Complete onboarding
 
-
 After onboarding is complete:
 
 - [ ] Navigate all Google Listings & Ads tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
 
 ## Google Listings & Ads > Dashboard
+
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards 
-- [ ] Edit free listings and make sure it can save successfully. 
+- [ ] Edit free listings and make sure it can save successfully.
+- [ ] Go into Edit free listings page and click on the top left back button. It should bring you back to the Dashboard page.
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
 	- [ ] The "Country select" field works; you can search and select countries.
 	- [ ] The FAQ display and expand/collapse correctly.
@@ -62,32 +63,37 @@ After onboarding is complete:
 - [ ] Remove a campaign from the "Programs" table and ensure the campaign has been removed in Google ads.
 - [ ] Filter dashboard by date range
 
-
 ## Google Listings & Ads > Reports
+
 - [ ] Filter reports by data range.
+
 ### Programs tab
+
 - [ ] Try some values in the "Show" field:
 	- [ ] "Single program"
 	- [ ] "Comparison" between 2 or more programs
-#### Products tab
+
+### Products tab
+
 - [ ] Try some values in the "Show" field:
 	- [ ] Single product
 	- [ ] Comparison view between 2 or more products
 
-
 ## Google Listings & Ads > Product Feed
+
 - [ ] Select a product in the "Product Feed" table and update the channel visibility
 - [ ] Click on the pagination link on the Product table to ensure this works
 - [ ] Click on the pagination link on the "Issues to resolve" table to ensure this works
 
-
 ## Google Listings & Ads > Settings
+
 - [ ] Perform Phone number update
 - [ ] Disconnect Google Ads only
 - [ ] Disconnect all google accounts.
 - [ ] Reconnect by going through the onboarding steps
 
 ## Sync Products
+
 - [ ] Visit wp-admin/admin.php?page=connection-test-admin-page.
 - [ ] Go to the "Product Sync" section (at bottom of the page) and tick the option async for `Sync All Products` and `Delete All Synced Products`.
 - [ ] If you have products in Google MC try to delete them using `Delete All Synced Products`.
@@ -97,6 +103,7 @@ After onboarding is complete:
 - [ ] Edit any synced product (change the title) and confirm that the changes are reflected in the Merchant Center.
 
 ## Gtag events (covered by e2e tests but can be tested manually)
+
 - [ ] Complete the onboarding of a Merchant and an Ads account.
 - [ ] Check in the page source code to confirm that the events are being output on the page.
   - [ ] Visit a frontend page and confirm the global Gtag snippet is present (with comment "Global site tag").
