@@ -1,32 +1,18 @@
 ### Prepping for release
 
 
-0. Download the woorelease.zip from the [latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases/latest), and store the phar somewhere locally.
+0. Download the woorelease.zip from the [2.3.1+ release](https://href.li/?https://github.com/woocommerce/woorelease/releases), or build it from `trunk`, and store the phar somewhere locally.
 
    :information_source: Probably in the future, we will experiment with the adoption of [Jetpack Changelogger](https://github.com/Automattic/jetpack/tree/master/projects/packages/changelogger), to follow the [WooCommerce approach](https://github.com/woocommerce/woocommerce/issues/31135).
 1. Create a release branch off of develop branch
-```bash
-git checkout develop
-git checkout -b release/x.x.x
-```
+   ```bash
+   git checkout develop
+   git checkout -b release/x.x.x
+   ```
 2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release).
 3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
 4. If there are new database migration classes (under `src/DB/Migration/`) modify their applicable version set in the `get_applicable_version` class of each migration class to be the same value as the version that is to be released. 
 :warning: Notice that `x.x.x` is not a valid version and should be set manually with the new version. So for example, if we are releasing version 1.12.0 and there is a file `Migration20211228T1640692399.php` inside `src/DB/Migration/` you should enter to that file and in the method `get_applicable_version` return `1.12.0`.
-
-
-
-### Gather changelog from `develop`
-Unfortunately, woorelease does not support git-flow, and gathering changelog from PRs targeting other branches you release from.
-So we need to trick it a little to gather at least entries from `develop` branch:
-
-1. Run
-   ```
-   woorelease cl:generate --product_version=x.x.x https://github.com/woocommerce/google-listings-and-ads/tree/develop
-   ```
-2. Copy the entries and store them somewhere to be used in the final release.
-
-:warning: That still misses the entries from other branches, forks, and PR-to-PRs. You may redo this step for other branches, or inspect the list of all commits for _"Merge pull request …"_, and check manually.
 
 ### Simulated release
 ```
@@ -42,6 +28,12 @@ wr simulate --product_version=x.x.x --wc_tested=y.y --generate_changelog https:/
 ```
 _Note: Select y when prompted "Would you like to add/delete them in the svn working copy?"_
 
+#### Review the changelog
+If you're using the latest `woorelease` you should have [all the PRs covered](https://github.com/woocommerce/woorelease/pull/374).
+However, check in case there are some entries missing, need reword, or to be deleted. You can either change/delete them manually, or edit respective PRs by changing its title, `### Changelog entry` section, or assigning the `changelog: none` label.
+
+If you changed something manually, copy the result, so you could use it in the final release.
+
 #### Check build
 1. Check temporary folder for `google-listings-and-ads.zip`
 2. Install zip file on a test site
@@ -55,7 +47,7 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
    # Use same parameters as simulate command
    wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
    ```
-2. When prompted for changelog entries add [the ones copied from the `develop` branch](https://github.com/woocommerce/woorelease/issues/325).
+2. When prompted for changelog entries double-check, and apply any changes (from simulation phase) if needed.
 
 
 ### Merge release branch back to `trunk` and `develop`
