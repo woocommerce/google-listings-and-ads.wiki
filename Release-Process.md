@@ -1,7 +1,7 @@
 ### Prepping for release
 
 
-0. Download the woorelease.zip from the [2.3.1+ release](https://href.li/?https://github.com/woocommerce/woorelease/releases), or build it from `trunk`, and store the phar somewhere locally.
+0. Download the woorelease.zip from the [latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases), and store the phar somewhere locally.
 
    :information_source: Probably in the future, we will experiment with the adoption of [Jetpack Changelogger](https://github.com/Automattic/jetpack/tree/master/projects/packages/changelogger), to follow the [WooCommerce approach](https://github.com/woocommerce/woocommerce/issues/31135).
 1. Create a release branch off of develop branch
