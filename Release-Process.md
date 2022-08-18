@@ -3,7 +3,6 @@
 
 0. Download the woorelease.zip from the [latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases), and store the phar somewhere locally.
 
-   :information_source: Probably in the future, we will experiment with the adoption of [Jetpack Changelogger](https://github.com/Automattic/jetpack/tree/master/projects/packages/changelogger), to follow the [WooCommerce approach](https://github.com/woocommerce/woocommerce/issues/31135).
 1. Create a release branch off of develop branch
    ```bash
    git checkout develop
@@ -29,7 +28,7 @@ wr simulate --product_version=x.x.x --wc_tested=y.y --generate_changelog https:/
 _Note: Select y when prompted "Would you like to add/delete them in the svn working copy?"_
 
 #### Review the changelog
-If you're using the latest `woorelease` you should have [all the PRs covered](https://github.com/woocommerce/woorelease/pull/374).
+If you're using the latest `woorelease` you should have [all the PRs covered](374-gh-woocommerce/woorelease).
 However, check in case there are some entries missing, need reword, or to be deleted. You can either change/delete them manually, or edit respective PRs by changing its title, `### Changelog entry` section, or assigning the `changelog: none` label.
 
 If you changed something manually, copy the result, so you could use it in the final release.
