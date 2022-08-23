@@ -1,4 +1,4 @@
-More info: https://googleforwooextension.wordpress.com/2022/05/23/feature-overview-account-request-review/
+More info: pcTzPl-xG-p2
 
 Available in Google Listings and Ads >= 1.13.0
 
@@ -46,4 +46,3 @@ ONBOARDING | Program is currently onboarding. Upload valid offers to complete on
 **Issues**: Array with the issue IDs to be solved to get the Account approved.
 
 **reviewEligibilityRegions**: Array with the eligible for review regions specified in two-letter [ISO 3166-1 alpha-2](https://href.li/?https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format.
-
