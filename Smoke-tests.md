@@ -21,28 +21,45 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] Verify the UI: FAQ can expand; check that doc links and tooltips are working.
 - [ ] Onboarding: Verify that you can navigate back using the menu at the top.
 
-### Choose your audience
+### Choose your audience and product listings
 
 - [ ] The default language is preselected
 - [ ] Select countries.
 - [ ] Checking the "All countries" option hides the country select textbook.
-
-### Configure your product listings
-
-- [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 - [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
 	- [ ] The "Estimated shipping rates" field is displayed 
 	- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
 	- [ ] If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
 	- [ ] If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
 - [ ] If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
+- [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 
 ### Confirm store requirements
 
 - [ ] Verify phone number
 - [ ] Confirm Pre-Launch Checklist
-- [ ] The "Complete setup" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
-- [ ] Complete onboarding
+- [ ] The "Continue" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
+
+### Complete your campaign
+
+- [ ] The number of syncable products in the Product feed status section is shown
+- [ ] The ad previews automatically rotate and the bestselling product, shop name, shop URL, and shop logo are composited with the reviews if applicable
+- [ ] Verify the UI: FAQ can expand
+- [ ] Complete onboarding without setting up paid ads
+- [ ] Clicking on "Create a paid ad campaign" can show Google Ads, Ads audience, and Set your budget sections; The audience and budget sections should be shown in disabled
+- [ ] Connect an existing Google Ads account
+- [ ] Disconnect Google Ads account
+- [ ] Create a new Google Ads account and connect it
+- [ ] After a Google Ads account is connected, the audience and budget sections should be shown in enabled, and the countries selected in step 2 should be preselected in ads audience
+- [ ] Ads audience selector only allows selecting the same set of the countries selected in step 2
+- [ ] Changing ads audience should also display the suggested budget range below according to the selected countries
+- [ ] Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
+- [ ] Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
+   - [ ] Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
+   - [ ] Alternative link should open the billing setting page via a new browser tab
+- [ ] After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
+- [ ] The "Complete setup" button is disabled if any paid ads setup is not yet completed
+- [ ] Complete onboarding with paid ads
 
 After onboarding is complete:
 
@@ -96,6 +113,16 @@ After onboarding is complete:
 
 Note that the following operations with Google MC can take some minutes.
 
+The Mismatched URL will block product synchronization. To test this part in a local environment, please try making the following adjustments to the local env first:
+1. Add this code snippet to *google-listings-and-ads.php* for skipping the URL matching check.
+   ```php
+   add_filter( 'woocommerce_gla_ready_for_syncing', '__return_true' );
+   ```
+1. Clear related transients from DB.
+   ```sql
+   DELETE FROM wp_options where option_name LIKE '%gla_url_matches%';
+   ```
+
 - [ ] Visit wp-admin/admin.php?page=connection-test-admin-page.
 - [ ] Go to the "Product Sync" section (at bottom of the page) and tick the option async for `Sync All Products` and `Delete All Synced Products`.
 - [ ] If you have products in Google MC try to delete them using `Delete All Synced Products`.
@@ -104,9 +131,11 @@ Note that the following operations with Google MC can take some minutes.
 - [ ] Check that the products have been synced again.
 - [ ] Edit any synced product (change the title) and confirm that the changes are reflected in the Merchant Center.
 
-## Gtag events (covered by e2e tests but can be tested manually)
+## Gtag events
 
-Note: these are only applicable when PR [#1556](https://github.com/woocommerce/google-listings-and-ads/pull/1556) is done.
+- [ ] Successfully run e2e tests in local env.
+
+### (Optional) Test Gtag events manually
 
 - [ ] Complete the onboarding of a Merchant and an Ads account.
 - [ ] Check in the page source code to confirm that the events are being output on the page.
