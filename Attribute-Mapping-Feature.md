@@ -1,4 +1,3 @@
-### This Feature has not been released yet 
 
 # 1. Routes for CRUD Attribute Mapping rules
 
