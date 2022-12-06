@@ -155,4 +155,19 @@ Allows to filter product fields
 
 `woocommerce_gla_attribute_mapping_sources_custom_attributes`
 
-Allows to filter custom meta attributes
+Allows to filter custom meta attributes.
+Example:
+
+User created a field at product level named ISBN, and wants to use that field as GTIN. 
+
+```
+add_filter(
+	'woocommerce_gla_attribute_mapping_sources_custom_attributes',
+	function ( $attributes ) {
+		return [
+			...$attributes,
+			'isbn',
+		];
+	}
+);
+```
