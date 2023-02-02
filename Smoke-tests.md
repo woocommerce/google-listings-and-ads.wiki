@@ -156,3 +156,27 @@ The Mismatched URL will block product synchronization. To test this part in a lo
   - [ ] In the left sidebar go to "Your data sources" and then click "Details" on the "Google Ads tag" card. 
 ![image](https://user-images.githubusercontent.com/11388669/172356310-013d23ae-cf84-4412-9d81-3947d9b5623c.png)
   - [ ] Confirm the parameters are included and there are no issues showing up.
+
+## Google connection between multiple sites
+
+Note that this test requires to set up one local WooCommerce Connect Server and two WP sites that using the same Google account in GLA plugin.
+
+### Individual refresh tokens
+
+- Set up one WC Connect Server and two WP sites locally
+    - Note that the two sites should be using public domains.
+- Connect GLA using the same Google account in both sites.
+    - The consent screen should appears on both sites. Like this:
+    - <img width="451" alt="Screenshot 2023-01-17 at 16 27 27" src="https://user-images.githubusercontent.com/914406/212847914-ebdea1b2-43b7-4e71-b6c9-856edc542472.png">
+    - Note the slight difference of the consent screen for the second site which connects to Google. But we will get the individual refresh token anyway.
+- Check the table `wcc_token`, each site should have their own refresh token in `refresh_token` column.
+- In table `wcc_token`, modify the `token_expires` column for both sites to make the access token expired.
+- Go to both sites' GLA settings page and reload the page, it's showing connected.
+- In table `wcc_token`, the columns `access_token` and `token_expires` have been updated.
+
+### Disconnect one site does not affect the other site
+
+- Disconnect site A from its GLA settings page. (Or using connection test page to disconnect Google)
+- From the database site A's record should be removed in `wcc_token` table.
+- Site B should be still connected and functioning normally.
+- Reconnect site A and site A should work normally, its tokens should be stored in `wcc_token` table again.
