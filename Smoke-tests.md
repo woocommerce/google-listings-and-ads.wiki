@@ -122,6 +122,9 @@ After onboarding is complete:
 	- [ ] After toggling the asset field, the edited values are kept. After going to step 1 and back to step 2, the edited values in asset fields are kept.
 	- [ ] The "n/N characters" label below text inputs is turned to red color when exceeding its character count limit.
 	- [ ] Landscape, Square and Portrait images share the maximum total number of 20.
+	- [ ] Images are cropped to the required aspect ratios.
+	- [ ] Images that already fit with the required aspect ratios can skip cropping.
+	- [ ] Images that don't meet the required size are not allowed to be selected.
 	- [ ] Before clicking on the submit button, there are no issue labels nor lists of invalid reasons except for the character count exceeding errors.
 	- [ ] After clicking on the submit button without fulfilling all required asset fields, the form won't be submitted, the web page should be scrolled to the first incomplete field, and all incomplete fields show the number of issues in a label and a list of invalid reasons.
 		![assets-form-validation](https://user-images.githubusercontent.com/17420811/222685497-825a5c68-b0c6-4d0f-8473-4f3cca60df1c.png)
