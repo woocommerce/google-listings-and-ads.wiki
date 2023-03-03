@@ -67,18 +67,64 @@ After onboarding is complete:
 
 ## Google Listings & Ads > Dashboard
 
-- [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboards 
+- [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboard
 - [ ] Edit free listings and make sure it can save successfully.
 - [ ] Go into Edit free listings page and click on the top left back button. It should bring you back to the Dashboard page.
 - [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
-	- [ ] The "Country select" field works; you can search and select countries.
+	- [ ] The "Select country/s" field works; you can search and select countries.
 	- [ ] The FAQ display and expand/collapse correctly.
-	- [ ] The "Launch paid campaign" button is disabled until the "Daily average cost" field has been filled.
-- [ ] Create an Ads campaign and confirm that the data is in Google Ads
-- [ ] Edit an Ads campaign and confirm that the data is in Google Ads
+	- [ ] The "Continue" button is disabled until the "Select country/s" and "Daily average cost" fields have been filled.
+- [ ] Create an Ads campaign without adding assets and confirm that the data is in Google Ads
+- [ ] Edit an Ads campaign without adding assets and confirm that the data is in Google Ads
 - [ ] Disable a campaign from the "Programs" table and ensure the campaign has been paused in Google ads.
 - [ ] Remove a campaign from the "Programs" table and ensure the campaign has been removed in Google ads.
 - [ ] Filter dashboard by date range
+- [ ] Campaign Assets tour on the Dashboard page
+	```sql
+	# SQL to reset the checked flag of tours
+	DELETE FROM wp_options WHERE option_name = 'gla_tours';
+	```
+	- [ ] The tour floats upon the Edit button of the first campaign after having at least one campaign.
+	- [ ] The tour won't appear again after clicking on the [X] button to close it.
+- [ ] Campaign Assets
+	```php
+	// If the test environment is a local site, it may need to add this code snippet to
+	// the end of the ./google-listings-and-ads.php file to pass the Final URL matching
+	// and the SSL verification in the `wp_remote_get` calls.
+
+	function replace_with_gmc_domain( $url ) {
+	   return str_replace( get_home_url(), 'https://domain-name-of-the-associated-google-mc-account', $url );
+	}
+	
+	add_filter( 'page_link', 'replace_with_gmc_domain' );
+	add_filter( 'term_link', 'replace_with_gmc_domain' );
+	add_filter( 'post_type_link', 'replace_with_gmc_domain' );
+	
+	add_filter( 'https_ssl_verify', '__return_false' );
+	add_filter( 'https_local_ssl_verify', '__return_false' );
+	```
+	- [ ] In the Final URL card, it lists the homepage and shop pages by default and can search pages/posts/categories(taxonomies) by keywords.
+	- [ ] Create a campaign with assets. All asset fields should be successfully saved.
+	- [ ] Add assets to an existing campaign. All asset fields should be successfully saved.
+	- [ ] Edit assets of a campaign. All asset fields should be successfully edited.
+	- [ ] Should be able to remove the optional assets of a campaign.
+	- [ ] An empty asset group is created first when saving assets to a campaign that doesn't have any (empty) asset groups:
+		1. In GLA, create a campaign without assets.
+		1. Go to [Google Ads](https://ads.google.com/aw/campaigns) to delete the empty asset group for the newly created campaign.
+		1. Back to GLA, refresh the web page, and go to edit the newly created campaign.
+		1. Add assets and save changes.
+	- [ ] Campaigns that already have assets are not allowed to change the Final URL.
+	- [ ] All asset fields are disabled and collapsed if no selected Final URL and the "Launch paid campaign" button is disabled as well.
+	- [ ] All asset fields are enabled and expanded after a Final URL is selected and the "Launch paid campaign" button is enabled as well.
+	- [ ] Asset fields are filled in with asset suggestion data after a Final URL is selected.
+	- [ ] When the number of values in each asset text field reaches its maximum limit, the add button is disabled.
+	- [ ] The values in each asset text field that exceeds the minimum number requirement can be deleted.
+	- [ ] After toggling the asset field, the edited values are kept. After going to step 1 and back to step 2, the edited values in asset fields are kept.
+	- [ ] The "n/N characters" label below text inputs is turned to red color when exceeding its character count limit.
+	- [ ] Landscape, Square and Portrait images share the maximum total number of 20.
+	- [ ] Before clicking on the submit button, there are no issue labels nor lists of invalid reasons except for the character count exceeding errors.
+	- [ ] After clicking on the submit button without fulfilling all required asset fields, the form won't be submitted, the web page should be scrolled to the first incomplete field, and all incomplete fields show the number of issues in a label and a list of invalid reasons.
+		![assets-form-validation](https://user-images.githubusercontent.com/17420811/222685497-825a5c68-b0c6-4d0f-8473-4f3cca60df1c.png)
 
 ## Google Listings & Ads > Reports
 
