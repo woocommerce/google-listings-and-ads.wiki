@@ -229,3 +229,13 @@ Note that this test requires to set up one local WooCommerce Connect Server and 
 - From the database site A's record should be removed in `wcc_token` table.
 - Site B should be still connected and functioning normally.
 - Reconnect site A and site A should work normally, its tokens should be stored in `wcc_token` table again.
+
+## Composer package conflicts with other plugins
+
+This is a tricky one to test as we found a few conflicting plugins but we don’t have a clear set of “other” plugins that use the same libraries. In this test we pick [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups) and [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/) as both had conflicts with GLA in the past, but there might be more plugins that use the same packages would have conflicts. The issue [#1976](https://github.com/woocommerce/google-listings-and-ads/issues/1976) is an example for fixing a conflict with another plugin. This test may only be required when we are releasing GLA with updated composer packages.
+
+- Install [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups) and [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/). You can also use your best guess to install any popular plugin that has higher chance to conflict with GLA.
+- Activate [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/) and the site should still work normally.
+- Activate [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups), go to `wp-admin/admin.php?page=wc-settings&tab=shipping`, add `UPS Live Rates` shipping method to the shipping zone you're testing.
+- Go to cart/checkout page, there shouldn't be fatal errors.
+
