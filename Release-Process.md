@@ -41,6 +41,7 @@ If you changed something manually, copy the result, so you could use it in the f
 2. Install zip file on a test site
 3. Confirm it activates without warnings/errors and is showing the right versions
 4. Run a few basic smoke tests
+    - ❗ If this release has updated composer packages, we should test [Composer package conflicts with other plugins](https://github.com/woocommerce/google-listings-and-ads/wiki/Smoke-tests#composer-package-conflicts-with-other-plugins).
 
 ### Final release
 
