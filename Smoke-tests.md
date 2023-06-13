@@ -26,6 +26,7 @@ After each step during testing, be sure to check the debug logs and the browser 
 - [ ] The default language is preselected
 - [ ] Select countries.
 - [ ] Checking the "All countries" option hides the country select textbook.
+- [ ] If United States is not selected, the card "Tax rate (required for U.S. only)" at the bottom is not displayed.
 - [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
 	- [ ] The "Estimated shipping rates" field is displayed 
 	- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
