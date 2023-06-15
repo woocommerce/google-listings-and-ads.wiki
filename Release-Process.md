@@ -1,5 +1,3 @@
-This is the comprehensive guide for AutomateWoo and related releases. *Please* add or update it with any notes or changes.
-
 ## Release basics
 
 We start to use GitHub workflow to automate the process. You will still need to use `woorelease` locally and do a few steps manually in GitHub.
