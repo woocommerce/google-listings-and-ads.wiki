@@ -1,64 +1,34 @@
-### Prepping for release
+This is the comprehensive guide for AutomateWoo and related releases. *Please* add or update it with any notes or changes.
+
+## Release basics
+
+We start to use GitHub workflow to automate the process. You will still need to use `woorelease` locally and do a few steps manually in GitHub.
+
+1. Go to [Actions > Prepare New Release](https://github.com/woocommerce/google-listings-and-ads/actions/workflows/prepare-release.yml).
+2. Open the _"Run workflow"_ dropdown, fill in the details, and click _"Run workflow"_ button.
+   ![image](https://github.com/woocommerce/google-listings-and-ads/assets/17435/782fafa1-eef0-464b-ad43-8caf87d9d00f)
 
 
-0. Download the woorelease.zip from the [latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases), and store the phar somewhere locally.
+3. Wait for the new release PR to be created by the _github-actions[bot]_.
+4. Follow the steps from the new PR. Some more hints and troubleshooting are provided below.
+4. ❗ While running smokre tests remember: if this release has updated composer packages, we should test [Composer package conflicts with other plugins](https://github.com/woocommerce/google-listings-and-ads/wiki/Smoke-tests#composer-package-conflicts-with-other-plugins).
 
-1. Create a release branch off of develop branch
-   ```bash
-   git checkout develop
-   git checkout -b release/x.x.x
-   ```
-2. Remove older changelog entries from `readme.txt` (keep the last two versions, since we will be adding a third during the release). Push changes:
-   ```bash
-   git push --set-upstream origin release/x.x.x
-   ```
-3. If a newer version of WordPress has been tested, we can bump the "Tested up to" header in the `readme.txt` and `google-listings-and-ads.php` files.
-4. If there are new database migration classes (under `src/DB/Migration/`) modify their applicable version set in the `get_applicable_version` class of each migration class to be the same value as the version that is to be released. 
-:warning: Notice that `x.x.x` is not a valid version and should be set manually with the new version. So for example, if we are releasing version 1.12.0 and there is a file `Migration20211228T1640692399.php` inside `src/DB/Migration/` you should enter to that file and in the method `get_applicable_version` return `1.12.0`.
+### Prerequisites and Reading
 
-### Simulated release
-```
-product_version=<new version to be released>
+#### GitFlow
 
-# The following is optional for when a newer version of WC or WP has been released.
-# More info: https://github.com/woocommerce/woorelease/wiki/Usage
-wc_tested=<latest compatible WC version>
-wp_tested=<latest compatible WP version>
+We use the GitFlow branching model. Check out the https://automatap2.wordpress.com/how-we-work/working-with-code/#base-branch if you haven't already.
 
-# Branch should be a release branch as we are using git flow
-wr simulate --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
-```
-_Note: Select y when prompted "Would you like to add/delete them in the svn working copy?"_
+#### Woorelease
 
-#### Review the changelog
-If you're using the latest `woorelease` you should have [all the PRs covered](374-gh-woocommerce/woorelease).
-However, check in case there are some entries missing, need reword, or to be deleted. You can either change/delete them manually, or edit respective PRs by changing its title, `### Changelog entry` section, or assigning the `changelog: none` label.
+*woorelease* is used to deploy to WooCommerce.com: <https://github.com/woocommerce/woorelease>
 
-If you changed something manually, copy the result, so you could use it in the final release.
-
-#### Check build
-1. Check temporary folder for `google-listings-and-ads.zip`
-2. Install zip file on a test site
-3. Confirm it activates without warnings/errors and is showing the right versions
-4. Run a few basic smoke tests
-    - ❗ If this release has updated composer packages, we should test [Composer package conflicts with other plugins](https://github.com/woocommerce/google-listings-and-ads/wiki/Smoke-tests#composer-package-conflicts-with-other-plugins).
-
-### Final release
-
-1. Run:
-   ```
-   # Use same parameters as simulate command
-   wr release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/google-listings-and-ads/tree/release/x.x.x
-   ```
-2. When prompted for changelog entries double-check, and apply any changes (from simulation phase) if needed.
-
-
-### Merge release branch back to `trunk` and `develop`
-
-You can do it locally and then push to remote by:
-- `git flow release finish -n x.x.x` if you're using [Git Flow command][git-flow-cheatsheet], then push to remote by `git push origin --tags`
-
-Or, create the PRs to merge the release branch into `trunk` and `develop`.
+**⚠ IMPORTANT** Some Woorelease pre-configuration is necessary:
+- Download the `woorelease.zip` from [the latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases/latest), then unzip the archive and install the `woorelease.phar` to use locally.      
+- <https://github.com/woocommerce/woorelease/wiki/Prerequisites>
+   - Retrieve the Ventures WooCommerce.com API Keys (Secret store → "Team Ventures – WooCommerce.com").
+   - Generate your own [GitHub API Keys](https://github.com/settings/tokens).
+   - Ensure you have your SSH keys [added to GitHub](https://github.com/settings/keys), as Woorelease uses SSH to clone repos.
 
 ### Troubleshooting
 
