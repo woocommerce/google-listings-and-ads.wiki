@@ -9,7 +9,7 @@ We start to use GitHub workflow to automate the process. You will still need to 
 
 3. Wait for the new release PR to be created by the _github-actions[bot]_.
 4. Follow the steps from the new PR. Some more hints and troubleshooting are provided below.
-4. ❗ While running smokre tests remember: if this release has updated composer packages, we should test [Composer package conflicts with other plugins](https://github.com/woocommerce/google-listings-and-ads/wiki/Smoke-tests#composer-package-conflicts-with-other-plugins).
+4. ❗ While running smoke tests, remember: if this release has updated composer packages, we should test [Composer package conflicts with other plugins](https://github.com/woocommerce/google-listings-and-ads/wiki/Smoke-tests#composer-package-conflicts-with-other-plugins).
 
 ### Prerequisites and Reading
 
