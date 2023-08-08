@@ -184,7 +184,6 @@ The Mismatched URL will block product synchronization. To test this part in a lo
 ## Gtag events
 
 - [ ] Successfully run e2e tests in local env.
-   - Currently, the `npm run start:hot` script would cause **gtag-events.js** to not be loaded. Please use `npm run dev` or `npm start` instead. See https://github.com/woocommerce/google-listings-and-ads/issues/1842
 
 ### (Optional) Test Gtag events manually
 
