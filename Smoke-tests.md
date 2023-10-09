@@ -4,6 +4,8 @@ Use this guide to smoke-test the plugin (for compatibility or other reasons). If
 
 After each step during testing, be sure to check the debug logs and the browser console for errors, warnings, or notices.
 
+If you see 🧪 in the test, it indicates that there's an E2E test that covers this particular scenario.
+
 - Prerequisites: Wordpress.com and Google accounts, WooCommerce store with existing products and categories. (For example, see [Importing WooCommerce Sample Data](https://woocommerce.com/document/importing-woocommerce-sample-data/) ).
 
 - [ ] Install extension / Uninstall extension
@@ -13,54 +15,54 @@ After each step during testing, be sure to check the debug logs and the browser 
 ### Set up your accounts
 
 - [ ] Connect wordpress.com
-- [ ] Connect Google account
-- [ ] Connect Google Account. Then change the URL and connect that account. You should be able to claim the website.
-- [ ] Set up Google Merchant Center (Connect existing account).
-- [ ] Set up Google Merchant Center (Create a new account).
-- [ ] The "next" button should not be enabled until all accounts are connected.
-- [ ] Verify the UI: FAQ can expand; check that doc links and tooltips are working.
+- [ ] 🧪 Connect Google account
+- [ ] 🧪 Connect Google Account. Then change the URL and connect that account. You should be able to claim the website.
+- [ ] 🧪 Set up Google Merchant Center (Connect existing account).
+- [ ] 🧪 Set up Google Merchant Center (Create a new account).
+- [ ] 🧪 The "next" button should not be enabled until all accounts are connected.
+- [ ] 🧪 Verify the UI: FAQ can expand; check that doc links and tooltips are working.
 - [ ] Onboarding: Verify that you can navigate back using the menu at the top.
 
 ### Choose your audience and product listings
 
 - [ ] The default language is preselected
-- [ ] Select countries.
+- [ ] 🧪 Select countries.
 - [ ] Checking the "All countries" option hides the country select textbook.
-- [ ] If United States is not selected, the card "Tax rate (required for U.S. only)" at the bottom is not displayed.
+- [ ] 🧪 If United States is not selected, the card "Tax rate (required for U.S. only)" at the bottom is not displayed.
 - [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
 	- [ ] The "Estimated shipping rates" field is displayed 
 	- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
 	- [ ] If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
 	- [ ] If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
 - [ ] If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
-- [ ] The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
+- [ ] 🧪 The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 
 ### Confirm store requirements
 
-- [ ] Verify phone number
-- [ ] Confirm Pre-Launch Checklist
-- [ ] The "Continue" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
+- [ ] 🧪 Verify phone number
+- [ ] 🧪 Confirm Pre-Launch Checklist
+- [ ] 🧪 The "Continue" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
 
 ### Complete your campaign
 
-- [ ] The number of syncable products in the Product feed status section is shown
+- [ ] 🧪 The number of syncable products in the Product feed status section is shown
 - [ ] The ad previews automatically rotate and the bestselling product, shop name, shop URL, and shop logo are composited with the reviews if applicable
-- [ ] Verify the UI: FAQ can expand
-- [ ] Complete onboarding without setting up paid ads
-- [ ] Clicking on "Create a paid ad campaign" can show Google Ads, Ads audience, and Set your budget sections; The audience and budget sections should be shown in disabled
-- [ ] Connect an existing Google Ads account
+- [ ] 🧪 Verify the UI: FAQ can expand
+- [ ] 🧪 Complete onboarding without setting up paid ads
+- [ ] 🧪 Clicking on "Create a paid ad campaign" can show Google Ads, Ads audience, and Set your budget sections; The audience and budget sections should be shown in disabled
+- [ ] 🧪 Connect an existing Google Ads account
 - [ ] Disconnect Google Ads account
-- [ ] Create a new Google Ads account and connect it
-- [ ] After a Google Ads account is connected, the audience and budget sections should be shown in enabled, and the countries selected in step 2 should be preselected in ads audience
-- [ ] Ads audience selector only allows selecting the same set of the countries selected in step 2
+- [ ] 🧪 Create a new Google Ads account and connect it
+- [ ] 🧪 After a Google Ads account is connected, the audience and budget sections should be shown in enabled, and the countries selected in step 2 should be preselected in ads audience
+- [ ] 🧪 Ads audience selector only allows selecting the same set of the countries selected in step 2
 - [ ] Changing ads audience should also display the suggested budget range below according to the selected countries
-- [ ] Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
-- [ ] Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
-   - [ ] Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
+- [ ] 🧪 Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
+- [ ] 🧪 Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
+   - [ ] 🧪 Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
    - [ ] Alternative link should open the billing setting page via a new browser tab
-- [ ] After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
+- [ ] 🧪 After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
 - [ ] The "Complete setup" button is disabled if any paid ads setup is not yet completed
-- [ ] Complete onboarding with paid ads
+- [ ] 🧪 Complete onboarding with paid ads
 
 After onboarding is complete:
 
@@ -71,11 +73,11 @@ After onboarding is complete:
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboard
 - [ ] Edit free listings and make sure it can save successfully.
 - [ ] Go into Edit free listings page and click on the top left back button. It should bring you back to the Dashboard page.
-- [ ] Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
+- [ ] 🧪 Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
 	- [ ] The "Select country/s" field works; you can search and select countries.
-	- [ ] The FAQ display and expand/collapse correctly.
-	- [ ] The "Continue" button is disabled until the "Select country/s" and "Daily average cost" fields have been filled.
-- [ ] Create an Ads campaign without adding assets and confirm that the data is in Google Ads
+	- [ ] 🧪 The FAQ display and expand/collapse correctly.
+	- [ ] 🧪 The "Continue" button is disabled until the "Select country/s" and "Daily average cost" fields have been filled.
+- [ ] 🧪 Create an Ads campaign without adding assets and confirm that the data is in Google Ads
 - [ ] Edit an Ads campaign without adding assets and confirm that the data is in Google Ads
 - [ ] Disable a campaign from the "Programs" table and ensure the campaign has been paused in Google ads.
 - [ ] Remove a campaign from the "Programs" table and ensure the campaign has been removed in Google ads.
@@ -232,10 +234,9 @@ Note that this test requires to set up one local WooCommerce Connect Server and 
 
 ## Composer package conflicts with other plugins
 
-This is a tricky one to test as we found a few conflicting plugins but we don’t have a clear set of “other” plugins that use the same libraries. In this test we pick [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups) and [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/) as both had conflicts with GLA in the past, but there might be more plugins that use the same packages would have conflicts. The issue [#1976](https://github.com/woocommerce/google-listings-and-ads/issues/1976) is an example for fixing a conflict with another plugin. This test may only be required when we are releasing GLA with updated composer packages.
+This is a tricky one to test as we found a few conflicting plugins but we don’t have a clear set of “other” plugins that use the same libraries. In this test we pick [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups) and [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/) as both had conflicts with GLA in the past, but there might be more plugins that use the same packages would have conflicts. The issue https://github.com/woocommerce/google-listings-and-ads/issues/1976 is an example for fixing a conflict with another plugin. This test may only be required when we are releasing GLA with updated composer packages.
 
 - Install [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups) and [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/). You can also use your best guess to install any popular plugin that has higher chance to conflict with GLA.
 - Activate [BackWPUp](https://href.li/?https://wordpress.org/plugins/backwpup/) and the site should still work normally.
 - Activate [Flexible Shipping UPS](https://href.li/?https://wordpress.org/plugins/flexible-shipping-ups), go to `wp-admin/admin.php?page=wc-settings&tab=shipping`, add `UPS Live Rates` shipping method to the shipping zone you're testing.
 - Go to cart/checkout page, there shouldn't be fatal errors.
-
