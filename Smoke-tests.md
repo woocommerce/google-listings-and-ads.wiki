@@ -48,12 +48,12 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 - [ ] 🧪 The number of syncable products in the Product feed status section is shown
 - [ ] The ad previews automatically rotate and the bestselling product, shop name, shop URL, and shop logo are composited with the reviews if applicable
 - [ ] 🧪 Verify the UI: FAQ can expand
-- [ ] 🧪 Complete onboarding without setting up paid ads
-- [ ] 🧪 Clicking on "Create a paid ad campaign" can show Google Ads, Ads audience, and Set your budget sections; The audience and budget sections should be shown in disabled
 - [ ] 🧪 Connect an existing Google Ads account
 - [ ] Disconnect Google Ads account
 - [ ] 🧪 Create a new Google Ads account and connect it
-- [ ] 🧪 After a Google Ads account is connected, the audience and budget sections should be shown in enabled, and the countries selected in step 2 should be preselected in ads audience
+- [ ] 🧪 Complete onboarding without setting up paid ads
+- [ ] 🧪 Clicking on "Create a paid ad campaign" can show Ads audience and Set your budget sections
+- [ ] 🧪 The countries selected in step 2 should be preselected in ads audience
 - [ ] 🧪 Ads audience selector only allows selecting the same set of the countries selected in step 2
 - [ ] Changing ads audience should also display the suggested budget range below according to the selected countries
 - [ ] 🧪 Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
