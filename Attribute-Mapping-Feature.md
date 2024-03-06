@@ -1,7 +1,7 @@
 
 # 1. Routes for CRUD Attribute Mapping rules
 
-It's done with a new Controller Route Collection  (Located under [AttributeMappingRulesController.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/API/Site/Controllers/AttributeMapping/AttributeMappingRulesController.php)): 
+It's done with a new Controller Route Collection  (Located under [AttributeMappingRulesController.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/API/Site/Controllers/AttributeMapping/AttributeMappingRulesController.php)): 
 
 **Get all the rules**
 
@@ -39,7 +39,7 @@ categories: {string} List of category IDs, separated by commas.
 
 `DELETE  /wc/gla/mc/mapping/rules/{rule_id}`
 
-* This Controller depends on [AttributeMappingRulesTable.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/DB/Table/AttributeMappingRulesTable.php) and [AttributeMappingRulesQuery.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/DB/Query/AttributeMappingRulesQuery.php)
+* This Controller depends on [AttributeMappingRulesTable.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/DB/Table/AttributeMappingRulesTable.php) and [AttributeMappingRulesQuery.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/DB/Query/AttributeMappingRulesQuery.php)
 
 * The rules are saved in the table: `attribute_mapping_rules`
 
@@ -47,7 +47,7 @@ categories: {string} List of category IDs, separated by commas.
 
 # 2. Routes for Getting Attribute sources and fields
 
-A new controller was created in [AttributeMappingDataController.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/API/Site/Controllers/AttributeMapping/AttributeMappingDataController.php)
+A new controller was created in [AttributeMappingDataController.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/API/Site/Controllers/AttributeMapping/AttributeMappingDataController.php)
 
 **Get available attributes**
 
@@ -57,21 +57,21 @@ A new controller was created in [AttributeMappingDataController.php](https://git
 
 `GET  /wc/gla/mc/mapping/sources?attribute={attribute_id}`
 
-* This controller depends closely on [AttributeMappingHelper.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Product/AttributeMapping/AttributeMappingHelper.php)
+* This controller depends closely on [AttributeMappingHelper.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Product/AttributeMapping/AttributeMappingHelper.php)
 
 # 3. Routes for Getting the sync status
 
-A new controller was created in [AttributeMappingSyncerController.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/API/Site/Controllers/AttributeMapping/AttributeMappingSyncerController.php)
+A new controller was created in [AttributeMappingSyncerController.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/API/Site/Controllers/AttributeMapping/AttributeMappingSyncerController.php)
 
 **Get current sync status**
 
 `GET  /wc/gla/mc/mapping/sync`
 
-This controller depends on [ProductSyncStats.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Jobs/ProductSyncStats.php)
+This controller depends on [ProductSyncStats.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Jobs/ProductSyncStats.php)
 
 # 4. Routes for getting the categories
 
-This is handled in a new controller [AttributeMappingCategoriesController.php](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/API/Site/Controllers/MerchantCenter/AttributeMappingCategoriesController.php)
+This is handled in a new controller [AttributeMappingCategoriesController.php](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/API/Site/Controllers/MerchantCenter/AttributeMappingCategoriesController.php)
 
 **Get the store categories**
 
@@ -83,13 +83,13 @@ It doesn't have any dependency since it uses get_categories built-in function.
 
 # 5. Frontend logic 
 
-All the frontend logic is located in the [attribute-mapping folder](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/index.js).
+All the frontend logic is located in the [attribute-mapping folder](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/index.js).
 
 It's basically a table with the rules and the pagination, a button to create a new rule and the sync information.
 
-When the user clicks on create a new rule (or updates a rule). A new modal is loaded in order to show some controls to define the rule. This is located in the [AttributeMappingRuleModal](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/attribute-mapping-rule-modal.js) component. 
+When the user clicks on create a new rule (or updates a rule). A new modal is loaded in order to show some controls to define the rule. This is located in the [AttributeMappingRuleModal](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/attribute-mapping-rule-modal.js) component. 
 
-For getting the attributes available as well as the sources available for that attribute, we use two hooks: [useMappingAttributes](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/hooks/useMappingAttributes.js) and [useMappingAttributesSources](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/hooks/useMappingAttributesSources.js). This two hooks both perform API request to the routes explained in "2. Routes for Getting Attribute sources and fields" section. 
+For getting the attributes available as well as the sources available for that attribute, we use two hooks: [useMappingAttributes](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/hooks/useMappingAttributes.js) and [useMappingAttributesSources](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/hooks/useMappingAttributesSources.js). This two hooks both perform API request to the routes explained in "2. Routes for Getting Attribute sources and fields" section. 
 
 We have also a new section in the store reducer in mc/mapping holding this information: 
 
@@ -107,17 +107,17 @@ The rule modal consist on different controls depending on the type of attribute:
 
 If the attribute is type ENUM, then it loads a select control with the enum values.
 
-If he attribute is type field, it loads select control with the available sources and another control for setting a fixed value. This two sources are handled in [AttributeMappingSourceTypeSelector](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/attribute-mapping-source-type-selector.js) component and the sources selector is handled in [AttributeMappingFieldSourcesControl](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/attribute-mapping-field-sources-control.js).
+If he attribute is type field, it loads select control with the available sources and another control for setting a fixed value. This two sources are handled in [AttributeMappingSourceTypeSelector](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/attribute-mapping-source-type-selector.js) component and the sources selector is handled in [AttributeMappingFieldSourcesControl](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/attribute-mapping-field-sources-control.js).
 
-The category selector, present in all the target types, is handled in [AttributeMappingCategoryControl](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/attribute-mapping-category-control.js) component. 
+The category selector, present in all the target types, is handled in [AttributeMappingCategoryControl](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/attribute-mapping-category-control.js) component. 
 
-The categories are cached in the store as well using a new reducer section in store_categories and handled via API in a hook named [useCategories](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/hooks/useCategories.js) which also formats the categories.
+The categories are cached in the store as well using a new reducer section in store_categories and handled via API in a hook named [useCategories](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/hooks/useCategories.js) which also formats the categories.
 
 Once the rule is saved we use updateMappingRule and createMappingRule dispatch actions to perform the action via CRUD Rules API.
 
-When the user want to delete a rule, this is handled in [AttributeMappingDeleteRuleModal](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/attribute-mapping-delete-rule-modal.js) and it uses deleteMappingRule dispatch to perform the action via CURD Rules API
+When the user want to delete a rule, this is handled in [AttributeMappingDeleteRuleModal](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/attribute-mapping-delete-rule-modal.js) and it uses deleteMappingRule dispatch to perform the action via CURD Rules API
 
-The sync status is handled in [AttributeMappingSync](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/attribute-mapping/attribute-mapping-sync.js) component and uses a new hook [usePolling](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/js/src/hooks/usePolling.js) to poll the Sync API for getting sync status. 
+The sync status is handled in [AttributeMappingSync](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/attribute-mapping/attribute-mapping-sync.js) component and uses a new hook [usePolling](https://github.com/woocommerce/google-listings-and-ads/blob/develop/js/src/hooks/usePolling.js) to poll the Sync API for getting sync status. 
 
 # 6. Rule update and sync workflow
 
@@ -127,9 +127,9 @@ When the user creates or updates a Rule a new modal is open and via request the 
 
 Once the user click save, we perform an API action again to CURD Rules API updating the state and the rules listed. On each rule change we call a hook `woocommerce_gla_mapping_rules_change` 
 
-This hook is in charge checking the current sync status. In case there is a syncing products job running we don't do nothing, otherwise we schedule a new product sync job after 30 minutes. Also we update the sync status in the frontend. The event in charge of handling the Product Sync Job is the [StartProductSync](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Event/StartProductSync.php) event. The job is being handled in  [UpdateAllProducts::schedule_delayed](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Jobs/UpdateAllProducts.php#L50-L54) method. 
+This hook is in charge checking the current sync status. In case there is a syncing products job running we don't do nothing, otherwise we schedule a new product sync job after 30 minutes. Also we update the sync status in the frontend. The event in charge of handling the Product Sync Job is the [StartProductSync](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Event/StartProductSync.php) event. The job is being handled in  [UpdateAllProducts::schedule_delayed](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Jobs/UpdateAllProducts.php#L50-L54) method. 
 
-For the syncing we rely on [WCProductAdapter](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Product/WCProductAdapter.php). In mapTypes method we call [map_attribute_mapping_rules](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Product/WCProductAdapter.php#L922) method. This method will check for each the rules if they are matching the category selection. If so it will apply override the attribute based on the selected source. 
+For the syncing we rely on [WCProductAdapter](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Product/WCProductAdapter.php). In mapTypes method we call [map_attribute_mapping_rules](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Product/WCProductAdapter.php#L922) method. This method will check for each the rules if they are matching the category selection. If so it will apply override the attribute based on the selected source. 
 
 # 7. Useful hooks
 
@@ -139,7 +139,7 @@ Allows to filter the attribute source value.
 
 `woocommerce_gla_attribute_mapping_sources`
 
-Allows to filter the sources for an attribute ([useful to integrate extensions like YOAST](https://github.com/woocommerce/google-listings-and-ads/blob/feature/attribute-mapping/src/Integration/YoastWooCommerceSeo.php#L71))
+Allows to filter the sources for an attribute ([useful to integrate extensions like YOAST](https://github.com/woocommerce/google-listings-and-ads/blob/develop/src/Integration/YoastWooCommerceSeo.php#L71))
 
 `woocommerce_gla_attribute_mapping_sources_global_attributes`
 
