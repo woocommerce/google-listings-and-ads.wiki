@@ -59,7 +59,7 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 - [ ] 🧪 Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
 - [ ] 🧪 Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
    - [ ] 🧪 Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
-   - [ ] Alternative link should open the billing setting page via a new browser tab
+   - [ ] 🧪 Alternative link should open the billing setting page via a new browser tab
 - [ ] 🧪 After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
 - [ ] The "Complete setup" button is disabled if any paid ads setup is not yet completed
 - [ ] 🧪 Complete onboarding with paid ads
