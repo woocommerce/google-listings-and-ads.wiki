@@ -56,4 +56,18 @@ This step is mandatory to make the Notifications to work.
 - [ ] Run the job and set the product as "Dont sync and show" see `gla/jobs/notifications/products/process_item` is loaded in AS with product.delete topic. Update Product jobs are not scheduled. 
 - [ ] Go to the WC logs. See the debug logs with the notifications. 
 
+## Exposed REST API Endpoints
 
+ℹ️ For getting the expected metadata (GLA metadata) the param `gla_syncable=1` should be added to the URL. 
+
+- GET `wc/v3/products` | Only products with _wc_gla_visibility set to sync-and-show. Excludes private metadata (metadata that begins with _ unless it’s associated with GLA). 
+- GET `wc/v3/products/<productID>` | Exclude private metadata (metadata that begins with _ unless it’s associated with GLA).
+- GET `wc/v3/products/<productID>/variations` | Exclude private metadata (metadata that begins with _ unless it’s associated with GLA).
+- GET `wc/v3/products/<productID>/variations/<id>` | Exclude private metadata (metadata that begins with _ unless it’s associated with GLA).
+- GET `wc/v3/shipping/zones`
+- GET `wc/v3/shipping/zones/<id>`
+- GET `wc/v3/shipping/zones/<zone_id>/methods`
+- GET `wc/v3/shipping/zones/<zone_id>/methods/<id>`
+- GET `wc/v3/coupons` | The response should only include coupons meeting the criteria of having _wc_gla_visibility set to sync-and-show and not containing email_restrictions.
+- GET `wc/v3/coupons/<id>`
+- GET `wc/v3/settings/general`
