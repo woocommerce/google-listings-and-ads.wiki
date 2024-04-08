@@ -25,16 +25,16 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 
 ### Choose your audience and product listings
 
-- [ ] The default language is preselected
+- [ ] 🧪 The default language is preselected
 - [ ] 🧪 Select countries.
-- [ ] Checking the "All countries" option hides the country select textbook.
+- [ ] 🧪 Checking the "All countries" option hides the country select textbook.
 - [ ] 🧪 If United States is not selected, the card "Tax rate (required for U.S. only)" at the bottom is not displayed.
-- [ ] If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
-	- [ ] The "Estimated shipping rates" field is displayed 
-	- [ ] If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
-	- [ ] If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
-	- [ ] If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
-- [ ] If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
+- [ ] 🧪 If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
+	- [ ] 🧪 The "Estimated shipping rates" field is displayed 
+	- [ ] 🧪 If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
+	- [ ] 🧪 If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
+	- [ ] 🧪 If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
+- [ ] 🧪 If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
 - [ ] 🧪 The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 
 ### Confirm store requirements
