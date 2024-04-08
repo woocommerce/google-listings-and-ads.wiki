@@ -1,3 +1,20 @@
+## Enabling the Feature 
+
+For enabling the feature we created a filter which is false by default. Add this filter to activate the feature:
+
+```php
+add_filter( 'woocommerce_gla_notifications_enabled', '__return_true' );
+```
+
+## Grant access to Data fetch
+
+This step is mandatory to make the Notifications to work.
+
+⚠️ Notice enabling the feature and granting access will deactivate the current Push data mechanism. 
+
+1. Complete the Onboarding
+2. Enter to this URL `/wp-admin/admin.php?page=wc-admin&path=%2Fgoogle%2Fsettings&google_wpcom_app_status=approved`
+
 ## Test steps for the feature disabled
 
 - [ ] Add the filter `add_filter( 'woocommerce_gla_notifications_enabled', '__return_false' );` in your site
