@@ -70,4 +70,4 @@ This step is mandatory to make the Notifications to work.
 - GET `wc/v3/shipping/zones/<zone_id>/methods/<id>`
 - GET `wc/v3/coupons` | The response should only include coupons meeting the criteria of having _wc_gla_visibility set to sync-and-show and not containing email_restrictions.
 - GET `wc/v3/coupons/<id>`
-- GET `wc/v3/settings/general`
+- GET `wc/v3/settings/general` | Including Shipping Times and Target Audiences
