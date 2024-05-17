@@ -1,5 +1,35 @@
 We ❤️ code. The aim of this document is to give you guidance into why and how we work with code on a day-to-day basis.
 
+## Epic Issues and the Shared Branch
+
+### Open an Epic Issue when Working on a Project with Multiple Subtasks
+
+When you are working on a project that can be split into multiple subtasks, it'd be better to create an epic issue. The epic issue should outline the high level of the project requirements, and include subtasks in the epic issue. Subtasks can be the separate issue. This would help us to keep track of a big project, verifying which subtask is done.
+
+Some examples of epic issues: https://github.com/woocommerce/google-listings-and-ads/issues?q=label%3A%22type%3A+epic%22
+
+### Shared Branch for Development
+
+When you are working on a project that cannot be released soon (i.e. the subtask's PR can't be merged into `develop` branch when it's done) , or there are multiple developers working on the same project, it'd be good to create a shared branch for co-development.
+
+Some example of using a shared branch:
+- https://github.com/woocommerce/google-listings-and-ads/issues/2146
+- https://github.com/woocommerce/google-listings-and-ads/issues/1610
+- https://github.com/woocommerce/google-listings-and-ads/issues/1392
+
+Notes of using a shared branch for development:
+
+1. Always checkout based off your shared branch when you are developing a subtask.
+2. When creating a PR, make sure the base branch is the shared branch.
+3. Keep the shared branch in sync with the `develop` branch by `git merge` and `git push` regularly. E.g.
+    ```bash
+    $ git checkout develop
+    $ git pull
+    $ git checkout feature/<your-shared-feature-branch>
+    $ git merge develop
+    $ git push origin HEAD
+    ```
+
 ## Code Review
 
 As developers, we strive for perfect, bug-free code. But alas, there is no such thing as perfect. Bugs can and do appear in code all the time – no matter how good we think we are or what sophisticated tools we use. So if we can’t entirely prevent bugs from happening what can we do?
