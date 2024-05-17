@@ -2,7 +2,7 @@ We ❤️ code. The aim of this document is to give you guidance into why and ho
 
 ## Epic Issues and the Shared Branch
 
-### Open an Epic Issue when Working on a Project with Multiple Subtasks
+### Epic Issue for a Project with Multiple Subtasks
 
 When you are working on a project that can be split into multiple subtasks, it'd be better to create an epic issue. The epic issue should outline the high level of the project requirements, and include subtasks in the epic issue. Subtasks can be the separate issue. This would help us to keep track of a big project, verifying which subtask is done.
 
@@ -19,7 +19,7 @@ Some example of using a shared branch:
 
 Notes of using a shared branch for development:
 
-1. Always checkout based off your shared branch when you are developing a subtask.
+1. Always create a branch based off your shared branch when you are developing a subtask.
 2. When creating a PR, make sure the base branch is the shared branch.
 3. Keep the shared branch in sync with the `develop` branch by `git merge` and `git push` regularly. E.g.
     ```bash
