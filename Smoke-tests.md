@@ -19,6 +19,12 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 - [ ] 🧪 Connect Google Account. Then change the URL and connect that account. You should be able to claim the website.
 - [ ] 🧪 Set up Google Merchant Center (Connect existing account).
 - [ ] 🧪 Set up Google Merchant Center (Create a new account).
+- [ ] 🧪 Connect an existing Google Ads account
+- [ ] 🧪 Disconnect Google Ads account
+- [ ] 🧪 Create a new Google Ads account and connect it
+- [ ] 🧪 Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
+- [ ] 🧪 Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
+- [ ] 🧪 After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
 - [ ] 🧪 The "next" button should not be enabled until all accounts are connected.
 - [ ] 🧪 Verify the UI: FAQ can expand; check that doc links and tooltips are working.
 - [ ] Onboarding: Verify that you can navigate back using the menu at the top.
@@ -45,27 +51,18 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 
 ### Complete your campaign
 
-- [ ] 🧪 The number of syncable products in the Product feed status section is shown
+- [ ] 🧪 The number of syncable products in the Product feed status section is shown in case the stats have been loaded otherwise it will show a spinning icon. 
 - [ ] The ad previews automatically rotate and the bestselling product, shop name, shop URL, and shop logo are composited with the reviews if applicable
 - [ ] 🧪 Verify the UI: FAQ can expand
-- [ ] 🧪 Connect an existing Google Ads account
-- [ ] Disconnect Google Ads account
-- [ ] 🧪 Create a new Google Ads account and connect it
-- [ ] 🧪 Complete onboarding without setting up paid ads
+- [ ] 🧪 Complete onboarding without setting up paid ads - then you should see a modal "You’ve successfully set up Google Listings & Ads! 🎉" click next and check if there is a button to "Create a Paid Campaign"
 - [ ] 🧪 Clicking on "Create a paid ad campaign" can show Ads audience and Set your budget sections
 - [ ] 🧪 The countries selected in step 2 should be preselected in ads audience
 - [ ] 🧪 Ads audience selector only allows selecting the same set of the countries selected in step 2
 - [ ] Changing ads audience should also display the suggested budget range below according to the selected countries
 - [ ] 🧪 Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
-- [ ] 🧪 Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
-   - [ ] 🧪 Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
-   - [ ] 🧪 Alternative link should open the billing setting page via a new browser tab
-- [ ] 🧪 After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
-- [ ] The "Complete setup" button is disabled if any paid ads setup is not yet completed
-- [ ] 🧪 Complete onboarding with paid ads
-
-After onboarding is complete:
-
+- [ ] Check FAQ
+- [ ] Click complete setup, it should navigate to Product Feed tab.
+- [ ] You should see a modal with the following text: "You’ve successfully set up Google Listings & Ads! 🎉" & click View Product Feed. 
 - [ ] Navigate all Google Listings & Ads tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
 
 ## Google Listings & Ads > Dashboard
@@ -88,7 +85,7 @@ After onboarding is complete:
 	DELETE FROM wp_options WHERE option_name = 'gla_tours';
 	```
 	- [ ] The tour floats upon the Edit button of the first campaign after having at least one campaign.
-	- [ ] The tour won't appear again after clicking on the [X] button to close it.
+	- [ ] The tour won't appear again after clicking on the [ ] button to close it.
 - [ ] Campaign Assets
 	```php
 	// If the test environment is a local site, it may need to add this code snippet to
