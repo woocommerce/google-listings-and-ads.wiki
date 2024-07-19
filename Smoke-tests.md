@@ -298,7 +298,7 @@ Google token health | Disconnected
 Errors | {"rest_api_partner_token":{"error_code":"wpcom_partner_token_not_associated","error_message":"No token found associated with the client ID and user.","error_type":"rest_api_partner_token"}}
 
  
-## Notifications
+### Notifications
 
 - With the Authorization Granted. Go to the Connection test page
 - Under "Partner API Pull Integration" add a product id (no need to be existing) and click on "Send notification"
@@ -316,4 +316,21 @@ Errors | {"rest_api_partner_token":{"error_code":"wpcom_partner_token_not_assoc
 - Set the product as "Dont sync and show" or Unpublish it
 - See the job `gla/jobs/notifications/products/process_item` with product.delete
 - Run it. See the log like "2024-07-19T08:15:51+00:00 Debug Automattic\WooCommerce\GoogleListingsAndAds\API\WP\NotificationsService::notify Notification - Item ID: 341 - Topic: product.delete - Data {"offer_id":"gla_341"}"
+- Edit the product. No JOB should be scheduled.
+- Enable the product again. See the Job `gla/jobs/notifications/products/process_item` with product.create
+- Run it. 
+- Trash the product. 
+- See in the logs directly "2024-07-19T11:23:50+00:00 Debug Automattic\WooCommerce\GoogleListingsAndAds\API\WP\NotificationsService::notify Notification - Item ID: 341 - Topic: product.delete - Data {"offer_id":"gla_341"}" (No action scheduled job here)
+- Create a Variable product with some variables and publish it
+- See that only a job for the variable parent product was created 
+- Run it. 
+- Edit the product.
+- See that only a job for the variable parent product was created 
+- Delete one variation
+- See a job for the parent product with product.update
+- Go to the logs. And see the delete notification for the variation
+- Delete the Variable product
+- Go to the logs. See the job for all the variations and the parent.
+
+
 
