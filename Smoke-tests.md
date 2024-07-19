@@ -332,5 +332,14 @@ Errors | {"rest_api_partner_token":{"error_code":"wpcom_partner_token_not_assoc
 - Delete the Variable product
 - Go to the logs. See the job for all the variations and the parent.
 
+- Create a coupon without Sync and Show
+- No job is scheduled
+- Mark it as sync and show
+- See the job `gla/jobs/notifications/coupons/process_item` with coupon.created scheduled. 
+- Run it.
+- Update the coupon. See the job. `gla/jobs/notifications/coupons/process_item` with coupon.updated
+- Trash the coupon. See job `gla/jobs/notifications/coupons/process_item`with coupon.deleted.
 
+
+### REST Endpoint
 
