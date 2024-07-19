@@ -298,5 +298,22 @@ Google token health | Disconnected
 Errors | {"rest_api_partner_token":{"error_code":"wpcom_partner_token_not_associated","error_message":"No token found associated with the client ID and user.","error_type":"rest_api_partner_token"}}
 
  
+## Notifications
 
+- With the Authorization Granted. Go to the Connection test page
+- Under "Partner API Pull Integration" add a product id (no need to be existing) and click on "Send notification"
+- See notification success
+- Click on "Disconnect" WPCOM REST API Status
+- Click again on "Send notification"
+- See notification failed
+- Grant access again in GfW settings
+- Create a new Product and publish it
+- See `gla/jobs/notifications/products/process_item` with product.create job in WooCommerce - Status - Scheduled Actions. 
+- Run it. Go to the Logs and see a log like "2024-07-19T08:06:32+00:00 Debug Automattic\WooCommerce\GoogleListingsAndAds\API\WP\NotificationsService::notify Notification - Item ID: 341 - Topic: product.create - Data []" 
+- Edit the product. 
+- See `gla/jobs/notifications/products/process_item` with product.update job in WooCommerce - Status - Scheduled Actions. 
+- Run it. Go to the Logs and see a log like "2024-07-19T08:12:28+00:00 Debug Automattic\WooCommerce\GoogleListingsAndAds\API\WP\NotificationsService::notify Notification - Item ID: 341 - Topic: product.update - Data []" 
+- Set the product as "Dont sync and show" or Unpublish it
+- See the job `gla/jobs/notifications/products/process_item` with product.delete
+- Run it. See the log like "2024-07-19T08:15:51+00:00 Debug Automattic\WooCommerce\GoogleListingsAndAds\API\WP\NotificationsService::notify Notification - Item ID: 341 - Topic: product.delete - Data {"offer_id":"gla_341"}"
 
