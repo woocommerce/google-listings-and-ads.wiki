@@ -242,13 +242,10 @@ This is a tricky one to test as we found a few conflicting plugins but we don’
 
 ### Feature Banner & Granting Authorization
 
-- Complete the Onboarding with an accessible domain
-- Go to Google For WooCommerce - Settings
-- See the Banner at the top - "We will soon transition to a new and improved method for synchronizing product data with Google. -- Get early access"
-- Click on "Get Early access"
-- See the button spinning and redirecting to wp.com authorization page wit the next permissions "View WooCommerce products, coupons, shipping and settings.".
-- Approve it (you will be redirected to login)
-- See its approved and MC Cards shows a green notice with "Google has been granted access to fetch your product data."
+- [ ] Complete the Onboarding with an accessible domain
+- 🧪 Go to Google For WooCommerce - Settings. See the Banner at the top - "We will soon transition to a new and improved method for synchronizing product data with Google. -- Get early access"
+- Click on "Get Early access". See the button spinning and redirecting to wp.com authorization page wit the next permissions "View WooCommerce products, coupons, shipping and settings.".
+- 🧪 Approve it (you will be redirected to login). See its approved and MC Cards shows a green notice with "Google has been granted access to fetch your product data."
 - Go to Connection Test page
 - See the next info in Partner API Pull Integration section:  
 Notification Service Enabled- Yes, Notification Service Ready- Yes, WPCOM REST API Status- approved
@@ -266,17 +263,16 @@ Errors | []
 
 - Search for "gla_wpcom_rest_api_status" in wp_options table 
 - Set it as "error"
-- Go back to Google for WooCommerce - Settings
-- See a warning in the MC Card "There was an issue granting access to Google for fetching your products." and also a button Grant Access
-- Click on it. And complete the authorization
+- 🧪 Go back to Google for WooCommerce - Settings. See a warning in the MC Card "There was an issue granting access to Google for fetching your products." and also a button Grant Access
+- 🧪 Click on it. And complete the authorization
 
-- Click on "Disable product data fetch" under MC Card
-- See the modal with the confirmation "Disable data fetching" disabled
-- Check that you can close the modal
-- Open it again and Check the "Yes, I want to disable the data fetching feature."
-- Confirm
-- See that you're redirected back to Settings. 
-- Banner shows again. Notice disappeared.
+- 🧪 Click on "Disable product data fetch" under MC Card
+- 🧪 See the modal with the confirmation "Disable data fetching" disabled
+- 🧪 Check that you can close the modal
+- 🧪 Open it again and Check the "Yes, I want to disable the data fetching feature."
+- 🧪 Confirm
+- 🧪 See that you're redirected back to Settings. 
+- 🧪 Banner shows again. Notice disappeared.
 - Go to the Connection Test page and see
 
 
