@@ -14,54 +14,47 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 
 ### Set up your accounts
 
-- [ ] Connect wordpress.com
+- [ ] 🧪 Connect wordpress.com
+- [ ] 🧪 After wordpress.com is connected, the UI doesn't show the connection card UI of wordpress.com
 - [ ] 🧪 Connect Google account
-- [ ] 🧪 Connect Google Account. Then change the URL and connect that account. You should be able to claim the website.
+- [ ] 🧪 Connect Google account. Then change the URL and connect that account. You should be able to claim the website.
+- [ ] 🧪 After a Google account is connected, it automatically creates Google Merchant Center or Google Ads accounts when the connected Google account doesn't have a respective existing one
 - [ ] 🧪 Set up Google Merchant Center (Connect existing account).
 - [ ] 🧪 Set up Google Merchant Center (Create a new account).
 - [ ] 🧪 Connect an existing Google Ads account
 - [ ] 🧪 Disconnect Google Ads account
 - [ ] 🧪 Create a new Google Ads account and connect it
-- [ ] 🧪 Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
-- [ ] 🧪 Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
-- [ ] 🧪 After completing the billing setting and waiting for a while, the billing information card should change to a setup successful message.
-- [ ] 🧪 The "next" button should not be enabled until all accounts are connected.
+- [ ] 🧪 Save an invalid store address in WooCommerce settings and click the "Update store address" button, it shows the corresponding error messages
+- [ ] 🧪 The "Continue" button should not be enabled until all accounts are connected and the store address is valid.
 - [ ] 🧪 Verify the UI: FAQ can expand; check that doc links and tooltips are working.
 - [ ] Onboarding: Verify that you can navigate back using the menu at the top.
 
-### Choose your audience and product listings
+### Configure product listings
 
-- [ ] 🧪 The default language is preselected
 - [ ] 🧪 Select countries.
 - [ ] 🧪 Checking the "All countries" option hides the country select textbook.
-- [ ] 🧪 If United States is not selected, the card "Tax rate (required for U.S. only)" at the bottom is not displayed.
 - [ ] 🧪 If the "My shipping settings are simple. I can manually estimate flat shipping rates" option is checked
 	- [ ] 🧪 The "Estimated shipping rates" field is displayed 
 	- [ ] 🧪 If the "Estimated shipping rates" field is 0, the "Free shipping for all orders" tag is displayed
 	- [ ] 🧪 If the "Estimated shipping rates" field is >0, the "I offer free shipping for orders over a certain price" field is displayed
-	- [ ] 🧪 If the "I offer free shipping for orders over a certain price" field is "Yes", the "Minimum order to qualify for free shipping" field is displayed
+	- [ ] 🧪 If the "Free shipping over a specific order value" field is checked, the minimum order field is displayed
+	- [ ] There is an error message and the "Continue" button is disabled when any shipping times are invalid
 - [ ] 🧪 If the "My shipping settings are complex. I will enter my shipping rates and times manually in Google Merchant Center" option is selected; both the shipping rate and Shipping time are hidden, and the "Continue" button is enabled
 - [ ] 🧪 The "Continue" button is disabled if no shipping time is entered on a simple shipping setup
 
-### Confirm store requirements
+### Create a campaign
 
-- [ ] 🧪 Verify phone number
-- [ ] 🧪 Confirm Pre-Launch Checklist
-- [ ] 🧪 The "Continue" button is disabled until the Pre-Launch Checklist is checked and the Store address is valid
-
-### Complete your campaign
-
-- [ ] 🧪 The number of syncable products in the Product feed status section is shown in case the stats have been loaded otherwise it will show a spinning icon. 
+- [ ] 🧪 Before setting up the billing method, there should be a billing information card for opening Google's billing setting page by a button or an alternative link
+- [ ] 🧪 Button should open the billing setting page via a pop-up window aligned to the center of the current browser window
+- [ ] 🧪 After completing the billing setting and waiting for a while, the billing information card should change to a setup successful
+- [ ] 🧪 The highest recommended value among audience countries should be set as the default budget value
+- [ ] 🧪 Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
+- [ ] 🧪 Setting a budget value to be lower than 30% of the highest recommended value among audience countries should display an error message below the budget input
 - [ ] The ad previews automatically rotate and the bestselling product, shop name, shop URL, and shop logo are composited with the reviews if applicable
 - [ ] 🧪 Verify the UI: FAQ can expand
-- [ ] 🧪 Complete onboarding without setting up paid ads - then you should see a modal "You’ve successfully set up Google Listings & Ads! 🎉" click next and check if there is a button to "Create a Paid Campaign"
-- [ ] 🧪 Clicking on "Create a paid ad campaign" can show Ads audience and Set your budget sections
-- [ ] 🧪 The countries selected in step 2 should be preselected in ads audience
-- [ ] 🧪 Ads audience selector only allows selecting the same set of the countries selected in step 2
-- [ ] Changing ads audience should also display the suggested budget range below according to the selected countries
-- [ ] 🧪 Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
+- [ ] 🧪 Complete onboarding without setting up a campaign - then you should see a modal "You’ve successfully set up Google Listings & Ads! 🎉" click next and check if there is a "Create campaign" button
 - [ ] Check FAQ
-- [ ] Click complete setup, it should navigate to Product Feed tab.
+- [ ] 🧪 Click complete setup, it should navigate to Product Feed tab.
 - [ ] You should see a modal with the following text: "You’ve successfully set up Google Listings & Ads! 🎉" & click View Product Feed. 
 - [ ] Navigate all Google Listings & Ads tabs (Reports, Product Feed, Settings) - The content loads with no errors or warnings
 
@@ -70,12 +63,17 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboard
 - [ ] Edit free listings and make sure it can save successfully.
 - [ ] Go into Edit free listings page and click on the top left back button. It should bring you back to the Dashboard page.
-- [ ] 🧪 Create a campaign by clicking the "Add paid campaign" button and ensure the journey works.
-	- [ ] The "Select country/s" field works; you can search and select countries.
-	- [ ] 🧪 The FAQ display and expand/collapse correctly.
-	- [ ] 🧪 The "Continue" button is disabled until the "Select country/s" and "Daily average cost" fields have been filled.
-- [ ] 🧪 Create an Ads campaign without adding assets and confirm that the data is in Google Ads
+- [ ] Create a campaign by clicking the "Add campaign" button and ensure the journey works.
+	- [ ] The FAQ display and expand/collapse correctly.
+	- [ ] The highest recommended value among audience countries should be set as the default budget value
+	- [ ] Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
+	- [ ] Setting a budget value to be lower than 30% of the highest recommended value among audience countries should display an error message below the budget input
+	- [ ] The "Continue" button is disabled until the "Daily average cost" value is valid
+- [ ] Create an Ads campaign without adding assets and confirm that the data is in Google Ads
 - [ ] Edit an Ads campaign without adding assets and confirm that the data is in Google Ads
+	- [ ] Setting different budget values lower or higher than the suggestion should also display or hide the corresponding tip below
+	- [ ] Setting a budget value to be lower than 30% of the highest recommended value among audience countries should display an error message below the budget input
+	- [ ] The "Continue" button is disabled until the "Daily average cost" value is valid
 - [ ] Disable a campaign from the "Programs" table and ensure the campaign has been paused in Google ads.
 - [ ] Remove a campaign from the "Programs" table and ensure the campaign has been removed in Google ads.
 - [ ] Filter dashboard by date range
@@ -114,8 +112,8 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 		1. Back to GLA, refresh the web page, and go to edit the newly created campaign.
 		1. Add assets and save changes.
 	- [ ] Campaigns that already have assets are not allowed to change the Final URL.
-	- [ ] All asset fields are disabled and collapsed if no selected Final URL and the "Launch paid campaign" button is disabled as well.
-	- [ ] All asset fields are enabled and expanded after a Final URL is selected and the "Launch paid campaign" button is enabled as well.
+	- [ ] All asset fields are disabled and collapsed if no selected Final URL and the "Create campaign" button is disabled as well.
+	- [ ] All asset fields are enabled and expanded after a Final URL is selected and the "Create campaign" button is enabled as well.
 	- [ ] Asset fields are filled in with asset suggestion data after a Final URL is selected.
 	- [ ] When the number of values in each asset text field reaches its maximum limit, the add button is disabled.
 	- [ ] The values in each asset text field that exceeds the minimum number requirement can be deleted.
@@ -153,7 +151,7 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 
 ## Google Listings & Ads > Settings
 
-- [ ] Perform Phone number update
+- [ ] Perform store address update
 - [ ] Disconnect Google Ads only
 - [ ] Disconnect all google accounts.
 - [ ] Reconnect by going through the onboarding steps
