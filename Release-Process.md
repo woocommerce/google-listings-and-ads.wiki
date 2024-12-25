@@ -52,10 +52,11 @@ For solving it, follow this steps:
 
 First lets checkout the current SVN to get the latest files:
 
-1. Create a directory somewhere in your local machine. As an example lets assume it will be `/home/gla`
-2. Run `cd /home/gla`
-3. Run `svn checkout https://plugins.svn.wordpress.org/google-listings-and-ads --depth immediates`
-4. Run `svn update --set-depth infinity google-listings-and-ads/trunk`
+1. Optionally Set svn config `http-timeout` to a longer timeout
+2. Create a directory somewhere in your local machine. As an example lets assume it will be `/home/gla`
+3. Run `cd /home/gla`
+4. Run `svn checkout https://plugins.svn.wordpress.org/google-listings-and-ads --depth immediates`
+5. Run `svn update --set-depth infinity google-listings-and-ads/trunk`
 
 Now let's unzip the extension files from the ZIP created during the release 
 
