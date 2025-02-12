@@ -61,8 +61,8 @@ If you see 🧪 in the test, it indicates that there's an E2E test that covers t
 ## Google Listings & Ads > Dashboard
 
 - [ ] Navigate to Marketing -> Google Listing & Ads -> Dashboard
-- [ ] Edit free listings and make sure it can save successfully.
-- [ ] Go into Edit free listings page and click on the top left back button. It should bring you back to the Dashboard page.
+- [ ] ~Edit free listings and make sure it can save successfully.~ "Edit free listings" was moved to a dedicated "Shipping" tab.
+- [ ] ~Go into Edit free listings page and click on the top left back button. It should bring you back to the Dashboard page.~ "Edit free listings" was moved to a dedicated "Shipping" tab.
 - [ ] Create a campaign by clicking the "Add campaign" button and ensure the journey works.
 	- [ ] The FAQ display and expand/collapse correctly.
 	- [ ] The highest recommended value among audience countries should be set as the default budget value
