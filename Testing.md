@@ -10,7 +10,7 @@ woocommerce_gla_ready_for_syncing | Allow syncing using a different URL then use
 Example code snippet to enable one of these features:
 
 ```
-add_filter( 'woocommerce_gla_connection_test', '__return_true' );
+add_filter( 'woocommerce_enable_gla_connection_test', '__return_true' );
 ```
 
 ## Mocking
