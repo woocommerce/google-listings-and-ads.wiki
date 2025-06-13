@@ -16,4 +16,4 @@ add_filter( 'woocommerce_enable_gla_connection_test', '__return_true' );
 ## Mocking
 
 * [Mocking responses for development & testing](https://github.com/woocommerce/google-listings-and-ads/blob/develop/tests/mocks/mocking.md)
-* [Using a proxy for mocked data](https://github.com/woocommerce/google-listings-and-ads/blob/develop/tests/proxy/proxy.md)
+* [Using a proxy for mocked data](https://github.com/woocommerce/google-listings-and-ads/blob/develop/tests/proxy/README.md)
