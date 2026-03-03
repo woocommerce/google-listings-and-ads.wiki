@@ -34,6 +34,12 @@ Feature branches should be created with `develop` as the base branch.
 
 Feature branches should be merged back into `develop`.
 
+To generate a list of all PRs of feature branch for use in a PR description, use the following bash command:
+
+```bash
+git log develop..HEAD --merges --grep="Merge pull request" --pretty=format:"%s" | grep -o '#[0-9]\+' | sort -u -t'#' -k2 -nr | sed 's/^/- /'
+```
+
 ### Fixes and Naming Branches
 
 When naming other branches for specific fixes, it’s important to ensure the branch is clearly understandable by everyone on the team, as well as others outside of the team who may need to scan the branch list to quickly find the one branch they’re looking for.
