@@ -63,3 +63,40 @@ ngrok http your-dev-site.local --host-header=rewrite --url www.your-site.dev
 # Or, forwarding to https://your-dev-site.local
 ngrok http https://your-dev-site.local --host-header=rewrite --url www.your-site.dev
 ```
+
+### Complete YouTube setup with a non-eligible channel
+
+The last step of the YouTube setup links the store to the YouTube channel. Google only allows this link when the channel is eligible for YouTube Shopping. Most test channels are not eligible, so this step fails and you can't reach the connected screen.
+
+This snippet fakes a successful link when the setup calls `POST /wc/gla/youtube/setup/complete`. It lets you test the YouTube setup UI with any channel. You still need to connect a Google account and select a channel first.
+
+On your site you'll want to have the code snippet:
+
+```php
+add_filter(
+	'rest_pre_dispatch',
+	function ( $result, $server, $request ) {
+		if ( '/wc/gla/youtube/setup/complete' !== $request->get_route() ) {
+			return $result;
+		}
+
+		update_option(
+			'gla_youtube_third_party_link',
+			[
+				'status'  => [ 'linkStatus' => 'linked' ],
+				'snippet' => [ 'type' => 'channelToStoreLink' ],
+				'faked'   => true,
+			]
+		);
+
+		return [
+			'status'  => 'success',
+			'message' => 'Successfully completed YouTube setup. (faked)',
+		];
+	},
+	10,
+	3
+);
+```
+
+The snippet saves a fake link in the `gla_youtube_third_party_link` option, so the plugin shows the YouTube connection as complete. The store is not really linked on Google's side. To reset, disconnect YouTube in the plugin settings and remove the snippet.
